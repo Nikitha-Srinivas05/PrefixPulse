@@ -1,0 +1,5 @@
+numpy
+matplotlib
+pytest
+# optional, only if time allows for the live demo:
+# streamlit
