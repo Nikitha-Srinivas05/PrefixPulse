@@ -12,14 +12,15 @@ connection windows.
     python -m pytest -q                                   # must pass before any commit
 
 ## Run
+    python -m simulator.run_experiments        # table and plots in results/ (--seeds 20 is quick)
     python -m simulator.demo_phase1            # one seed: detector output and baselines
     python -m simulator.compare_persistence    # time-window vs consecutive rule, 200 seeds
 
 ## Layout
     config.py  common.py  protocol.py       shared contract
-    sensor/    detector scheduler(order, fairness) | builder retention resume (stubs)
-    server/    server (stub)
-    simulator/ generator channel baselines metrics compare_persistence | run_experiments (stub)
+    sensor/    detector builder scheduler resume node | retention (stub)
+    server/    server
+    simulator/ generator channel baselines metrics compare_persistence run_experiments
     tests/
 
 ## Rules

@@ -1,5 +1,5 @@
 """Four baselines. All send raw readings as CURVE frames, so byte costs match ours.
-Baseline ACK format: one byte per received frame = that frame's sequence number."""
+Same ACK bitmap as ours."""
 from collections import deque
 import protocol
 from common import Packet, PacketType
@@ -48,7 +48,10 @@ class Strategy:
     def on_ack(self, ack_bytes) -> None:
         if not ack_bytes:
             return
-        done = {r.t_s for seq in ack_bytes for r in self.in_flight.get(seq, [])}
+        _, contact, seqs = protocol.decode_ack(ack_bytes)
+        if contact != self.contact:
+            return
+        done = {r.t_s for seq in seqs for r in self.in_flight.get(seq, [])}
         self.buffer = deque((r for r in self.buffer if r.t_s not in done),
                             maxlen=self.cfg.buffer_capacity)
 

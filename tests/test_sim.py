@@ -38,5 +38,5 @@ def test_ack_removes_only_acked():
     for r in readings[:20]:
         s.on_reading(r)
     s.plan_contact(500, readings[19].t_s)
-    s.on_ack(bytes([0]))
+    s.on_ack(protocol.encode_ack(1, s.contact, [0]))
     assert list(s.buffer) == readings[4:20]

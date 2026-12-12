@@ -1,5 +1,3 @@
-from typing import List
-from common import Packet
 from config import Config, DEFAULT
 
 
@@ -34,12 +32,18 @@ def build_queue(alerts, coarse, fine, background, due: bool,
     return queue
 
 
-def plan_contact_fixed(budget_bytes: int, now_s: int, store, cfg: Config = DEFAULT) -> List[Packet]:
-    """build_queue() with refinements in fixed order (L2 then L3). No value computation.
-    budget_bytes is the queue limit; the window size is unknown to the sender."""
-    raise NotImplementedError  # Phase 2, Member 2
+def frame_size(spec, cfg: Config = DEFAULT) -> int:
+    return len(spec.payload) + cfg.overhead_bytes
 
 
-def plan_contact_greedy(budget_bytes: int, now_s: int, store, cfg: Config = DEFAULT) -> List[Packet]:
-    """build_queue() with fine refinements ranked by value/bytes, parents first. A heuristic."""
-    raise NotImplementedError  # Phase 3, Member 2
+def plan_contact_fixed(budget_bytes: int, alerts, coarse, fine, background, due: bool,
+                       cfg: Config = DEFAULT) -> list:
+    """Fixed order: alert/status, L1, L2, L3, background. No value computation.
+    budget_bytes is the sender's queue limit; the window size is unknown."""
+    return build_queue(alerts, coarse, fine, background, due, budget_bytes,
+                       size=lambda spec: frame_size(spec, cfg))
+
+
+def plan_contact_greedy(*args, **kwargs):
+    """Fine refinements ranked by value/bytes, parents first."""
+    raise NotImplementedError  # Phase 3

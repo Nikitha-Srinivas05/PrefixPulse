@@ -129,3 +129,34 @@ def split_curve(points, max_points: int = DEFAULT.max_points_per_packet):
         else:
             chunks.append([p])
     return chunks
+
+
+# --- STATUS and ACK ----------------------------------------------------------------
+STATUS_FMT = "!HI"           # latest level cm, its age in seconds
+FLAG_CONFIRMED = 1           # ALERT header flag: this event passed persistence
+
+
+def encode_status(level_m: float, age_s: int) -> bytes:
+    return struct.pack(STATUS_FMT, _cm(level_m), age_s)
+
+
+def decode_status(payload: bytes):
+    if len(payload) != struct.calcsize(STATUS_FMT):
+        raise DecodeError("bad status length")
+    cm, age = struct.unpack(STATUS_FMT, payload)
+    return cm / 100, age
+
+
+def encode_ack(device_id: int, contact_id: int, seqs) -> bytes:
+    """[device][contact][bitmap of received sequence numbers]."""
+    bits = bytearray(max(seqs, default=-1) // 8 + 1)
+    for s in seqs:
+        bits[s // 8] |= 1 << (s % 8)
+    return bytes([device_id, contact_id]) + bytes(bits)
+
+
+def decode_ack(ack: bytes):
+    if len(ack) < 2:
+        raise DecodeError("short ack")
+    seqs = [i * 8 + b for i, byte in enumerate(ack[2:]) for b in range(8) if byte >> b & 1]
+    return ack[0], ack[1], seqs

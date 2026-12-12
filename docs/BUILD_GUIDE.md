@@ -53,7 +53,7 @@ Times in packets are seconds before transmit (uint32 age; no clock sync). Levels
 | payload | up to 42 |
 | CRC16 | 2 |
 
-Overhead 8 B, frame at most 50 B. ALERT payload 15 B (23 B frame). CURVE payload: 4 B base age plus up to 8 points of 4 B. ACK downlink at most 16 B: device, contact id, then per event an id and layer bitmask. An item is (event id, layer, version) with state UNSENT, SENT_UNACKED or ACKED.
+Overhead 8 B, frame at most 50 B. ALERT payload 15 B (23 B frame). CURVE payload: 4 B base age plus up to 8 points of 4 B. ACK downlink: device, contact id, then a bitmap of received sequence numbers; the sensor maps each number back to what it sent. An item is (event id, layer, version) with state UNSENT, SENT_UNACKED or ACKED.
 
 ## 5. Algorithms
 ### 5.1 Event detector
@@ -161,12 +161,12 @@ Another sensor: replace generator, thresholds, units. Another contact model: cha
 Claude writes and reviews code and tests, ChatGPT is a second opinion, Antigravity the backup. Ask one function at a time, have the other member test it, and make sure both can explain every part.
 
 ## 13. Context block for a new chat
-Hacker Town Track 1 PS2 The Short Window. Team Null Pointers. Original architecture: tiered buffer, event detector, item builder (progressive PLA), prefix scheduler, framer/resume; gateway decoder, reconstructor, alert engine, dashboard. Decisions: time-window persistence with EARLY WATCH and recovery level; strict order alert, coarse, fine, background; periodic fairness as a tail queue slot, no byte reserve; sender never knows capacity. Phase 1 done. Next: Phase 2.
+Hacker Town Track 1 PS2 The Short Window. Team Null Pointers. Original architecture: tiered buffer, event detector, item builder (progressive PLA), prefix scheduler, framer/resume; gateway decoder, reconstructor, alert engine, dashboard. Decisions: time-window persistence with EARLY WATCH and recovery level; strict order alert, coarse, fine, background; periodic fairness as a tail queue slot, no byte reserve; sender never knows capacity. Phases 1 and 2 done (ACK-resume included). Next: Phase 3.
 
 | Checkpoint | Done | Notes |
 |---|---|---|
 | CP1 | Yes | Tests pass |
-| CP2 | | |
+| CP2 | Yes | End to end, ACK-resume, results/summary.csv |
 | CP3 | | |
 | CP4 | | |
 | CP5 | | |
