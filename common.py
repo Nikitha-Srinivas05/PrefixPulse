@@ -29,6 +29,7 @@ class Event:
     version: int = 1
     degraded: bool = False
     end_t_s: Optional[int] = None
+    confirmed_t_s: Optional[int] = None    # None means it stayed an early watch
 
 
 class PacketType(IntEnum):

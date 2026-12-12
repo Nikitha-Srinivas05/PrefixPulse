@@ -55,17 +55,16 @@ def test_all_modules_import(mod):
 
 def test_baseline_is_60_seconds_and_matches_submitted_design():
     assert DEFAULT.sample_period_s == 60
-    assert DEFAULT.ewma_alpha == 0.5
-    assert DEFAULT.k_confirm == 3
-    assert DEFAULT.slope_samples == 3
+    assert DEFAULT.ewma_alpha(60) == 0.5
+    assert (DEFAULT.window_s, DEFAULT.confirm_span_s, DEFAULT.min_hits) == (300, 180, 3)
     assert DEFAULT.bin_s == 300
 
 
-@pytest.mark.parametrize("period,k,slope_n,bin_s", [
-    (10, 18, 13, 300), (30, 6, 5, 300), (60, 3, 3, 300), (300, 2, 2, 1500)])
-def test_derived_values_per_interval(period, k, slope_n, bin_s):
+@pytest.mark.parametrize("period,window,min_hits,bin_s", [
+    (10, 300, 3, 300), (30, 300, 3, 300), (60, 300, 3, 300), (300, 600, 2, 1500)])
+def test_derived_values_per_interval(period, window, min_hits, bin_s):
     cfg = dataclasses.replace(DEFAULT, sample_period_s=period)
-    assert (cfg.k_confirm, cfg.slope_samples, cfg.bin_s) == (k, slope_n, bin_s)
+    assert (cfg.window_s, cfg.min_hits, cfg.bin_s) == (window, min_hits, bin_s)
 
 
 def test_bad_interval_is_rejected():

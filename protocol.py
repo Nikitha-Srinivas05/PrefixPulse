@@ -2,7 +2,8 @@
 Header: [type:4|flags:4][device][contact][seq][event][layer]. Times inside payloads are
 ages: SECONDS before transmit time (uint32); levels are uint16 centimetres."""
 import struct
-from common import Packet, PacketType
+from dataclasses import dataclass
+from common import EventStatus, Packet, PacketType
 from config import DEFAULT
 
 HEADER_FMT = "!BBBBBB"
@@ -55,21 +56,76 @@ def decode(frame: bytes) -> Packet:
     return Packet(ptype, dev, con, seq, ev, lay, body[6:], tf & 0xF)
 
 
-# --- Phase 1 (Member 2): payload codecs ---------------------------------------------
-def encode_alert(*args, **kwargs) -> bytes:
-    """Pack ALERT_FMT. Ages are in seconds."""
-    raise NotImplementedError
+# --- payload codecs ---------------------------------------------------------------
+STATUS_CODE = {EventStatus.EARLY: 1, EventStatus.CONFIRMED: 2,
+               EventStatus.ACTIVE: 3, EventStatus.CLOSED: 4}
+CODE_STATUS = {v: k for k, v in STATUS_CODE.items()}
 
 
-def decode_alert(payload: bytes):
-    raise NotImplementedError
+@dataclass(frozen=True)
+class Alert:
+    status: EventStatus
+    severity: float
+    peak_level_m: float
+    peak_age_s: int
+    latest_level_m: float
+    slope_m_per_min: float
+    start_age_s: int
+
+
+def _clamp(v, lo, hi):
+    return max(lo, min(hi, v))
+
+
+def _cm(level_m: float) -> int:
+    return _clamp(round(level_m * 100), 0, 0xFFFF)
+
+
+def encode_alert(a: Alert) -> bytes:
+    """Pack ALERT_FMT. Ages are in seconds. Out-of-range levels and slopes are clamped."""
+    return struct.pack(ALERT_FMT, STATUS_CODE[a.status], _clamp(round(a.severity * 100), 0, 100),
+                       _cm(a.peak_level_m), a.peak_age_s, _cm(a.latest_level_m),
+                       _clamp(round(a.slope_m_per_min * 100), -128, 127), a.start_age_s)
+
+
+def decode_alert(payload: bytes) -> Alert:
+    if len(payload) != struct.calcsize(ALERT_FMT):
+        raise DecodeError("bad alert length")
+    st, sev, peak, peak_age, latest, slope, start_age = struct.unpack(ALERT_FMT, payload)
+    if st not in CODE_STATUS:
+        raise DecodeError("bad status")
+    return Alert(CODE_STATUS[st], sev / 100, peak / 100, peak_age, latest / 100,
+                 slope / 100, start_age)
 
 
 def encode_curve(points) -> bytes:
-    """points: list of (age_s, level_cm), oldest first, at most 8.
-    Wire: CURVE_BASE_FMT + one CURVE_POINT_FMT per point (offset = base_age - age_s)."""
-    raise NotImplementedError
+    """points: list of (age_s, level_cm), oldest first, at most 8."""
+    if not 1 <= len(points) <= DEFAULT.max_points_per_packet:
+        raise ValueError("1 to 8 points per packet")
+    base = points[0][0]
+    out = struct.pack(CURVE_BASE_FMT, base)
+    for age_s, level_cm in points:
+        offset = base - age_s
+        if not 0 <= offset <= MAX_OFFSET_S:
+            raise ValueError("points must be oldest first and within 65535 s")
+        out += struct.pack(CURVE_POINT_FMT, offset, level_cm)
+    return out
 
 
 def decode_curve(payload: bytes):
-    raise NotImplementedError
+    head, step = struct.calcsize(CURVE_BASE_FMT), struct.calcsize(CURVE_POINT_FMT)
+    if len(payload) < head + step or (len(payload) - head) % step:
+        raise DecodeError("bad curve length")
+    base = struct.unpack(CURVE_BASE_FMT, payload[:head])[0]
+    return [(base - off, cm) for off, cm in struct.iter_unpack(CURVE_POINT_FMT, payload[head:])]
+
+
+def split_curve(points, max_points: int = DEFAULT.max_points_per_packet):
+    """Cut oldest-first points into chunks that fit one packet (count and time span)."""
+    chunks = []
+    for p in points:
+        if chunks and len(chunks[-1]) < max_points and chunks[-1][0][0] - p[0] <= MAX_OFFSET_S:
+            chunks[-1].append(p)
+        else:
+            chunks.append([p])
+    return chunks

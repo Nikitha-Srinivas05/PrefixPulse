@@ -1,27 +1,30 @@
 # PS2 Short Window (Team Null Pointers)
 
 Simulation of event-anchored, prefix-useful delivery for a sensor with short, unpredictable
-connection windows. See the Build Guide doc for the full spec.
+connection windows.
+
+- `docs/PHASE1.md`: what Phase 1 does, what it does not, and how to check it
+- `docs/BUILD_GUIDE.md` (and `.pdf`): architecture, decisions, algorithms, roadmap
 
 ## Setup
     python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
     python -m pytest -q                                   # must pass before any commit
 
+## Run
+    python -m simulator.demo_phase1            # one seed: detector output and baselines
+    python -m simulator.compare_persistence    # time-window vs consecutive rule, 200 seeds
+
 ## Layout
-    config.py  common.py  protocol.py       frozen contract (Phase 0)
-    sensor/    detector builder scheduler retention resume
-    server/    server (decode, dedupe, reconstruct, alert, ACK)
-    simulator/ generator channel baselines metrics run_experiments
+    config.py  common.py  protocol.py       shared contract
+    sensor/    detector scheduler(order, fairness) | builder retention resume (stubs)
+    server/    server (stub)
+    simulator/ generator channel baselines metrics compare_persistence | run_experiments (stub)
     tests/
 
-## Time
-All timestamps and durations are in seconds (names end in `_s`). Baseline sampling is 60 s.
-For sensitivity tests: `dataclasses.replace(DEFAULT, sample_period_s=10)` (also 30, 300).
-Slope is a rate and stays in metres per minute: `(dlevel_m / dt_s) * 60`.
-
 ## Rules
-- Change config.py freely (tune). Change common.py or protocol.py only after telling your teammate.
-- Commit at least hourly. Run pytest before committing.
-- Every number in config.py is a placeholder to tune, not a measurement.
+- Priority: alert, coarse, fine, background. Fairness never moves background ahead of fine.
+- The sender never knows window capacity.
+- All times are seconds (`_s`). Slope is metres per minute.
+- Every number in `config.py` is a placeholder to tune, not a measurement.
 - Results hold under simulated conditions, not on real LoRaWAN hardware.

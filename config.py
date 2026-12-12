@@ -12,19 +12,22 @@ class Config:
     truth_step_s: int = 10             # generator resolution; periods must be multiples
 
     # --- sampling and detection ---
-    ewma_halflife_s: int = 60          # gives alpha = 0.5 at the 60 s baseline
-    slope_window_s: int = 120          # 3 samples at the baseline
-    confirm_s: int = 180               # 3 samples at the baseline
+    ewma_halflife_s: int = 60          # alpha = 0.5 for readings 60 s apart
+    slope_window_s: int = 120          # slope is measured over this much time
+    confirm_window_s: int = 300        # rolling window for persistence
+    confirm_fraction: float = 0.6      # share of readings in the window that must show surge behaviour
+    min_confirm_readings: int = 3      # never confirm on fewer surge readings (less if the window holds fewer)
     l_warn: float = 3.0          # warning level (m)
     l_crit: float = 4.0          # critical level (m)
     s_hi: float = 0.15           # steep-rise slope that triggers EARLY (metres per minute: a rate, not a time)
-    t_expire_s: int = 600        # EARLY that never confirms returns to IDLE
     quiet_s: int = 900           # time below warn to close an event
     hysteresis_m: float = 0.2
     merge_gap_s: int = 1200      # events closer than this are merged
     sev_crit: float = 1.0
     sev_warn: float = 0.6
     sev_early: float = 0.3
+
+    version_step_m: float = 0.10       # peak must rise this much to bump the event version
 
     # --- curve compression (vertical error, metres) ---
     eps_coarse: float = 0.30
@@ -41,7 +44,6 @@ class Config:
     crc_bytes: int = 2
 
     # --- scheduler ---
-    routine_reserve: float = 0.15
     retry_cap: int = 3
     freshness_tau_s: float = 7200.0
     freshness_floor: float = 0.5       # floor for protected events
@@ -62,23 +64,40 @@ class Config:
     ack_loss: float = 0.20
     long_outage_s: int = 72 * 3600
     n_seeds: int = 200
+    routine_every_n_contacts: int = 4  # no ACKed background for N contacts: guarantee it a queue slot
+    outage_prob: float = 0.03          # chance a gap is a long outage
+    outage_min_s: int = 6 * 3600
+    plan_limit_bytes: int = 500        # most a sender queues; real capacity is HIDDEN
+    noise_std_m: float = 0.02
+    sod_delta_m: float = 0.10          # send-on-delta trigger
+    baseline_points_per_frame: int = 4 # 28 B frames, so small windows still carry data
 
     def __post_init__(self):
         if self.sample_period_s <= 0 or self.sample_period_s % self.truth_step_s:
             raise ValueError("sample_period_s must be a positive multiple of truth_step_s")
 
     # Derived per sampling interval, so detector timing stays comparable across intervals
-    @property
-    def ewma_alpha(self) -> float:
-        return 1.0 - 0.5 ** (self.sample_period_s / self.ewma_halflife_s)
+    def ewma_alpha(self, dt_s: float) -> float:
+        """Weight of a new reading that arrives dt_s after the previous one."""
+        return 1.0 - 0.5 ** (dt_s / self.ewma_halflife_s)
 
     @property
-    def k_confirm(self) -> int:
-        return max(2, math.ceil(self.confirm_s / self.sample_period_s))
+    def window_s(self) -> int:
+        """Rolling window, widened if needed so it always holds at least 2 samples."""
+        return max(self.confirm_window_s, 2 * self.sample_period_s)
 
     @property
-    def slope_samples(self) -> int:
-        return max(2, self.slope_window_s // self.sample_period_s + 1)
+    def confirm_span_s(self) -> float:
+        """A watch must have been observed for at least this long before it can confirm."""
+        return self.confirm_fraction * self.window_s
+
+    @property
+    def min_hits(self) -> int:
+        return max(2, min(self.min_confirm_readings, self.window_s // self.sample_period_s))
+
+    @property
+    def recovery_level_m(self) -> float:
+        return self.l_warn - self.hysteresis_m
 
     @property
     def bin_s(self) -> int:

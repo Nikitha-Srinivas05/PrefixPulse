@@ -1,7 +1,49 @@
+"""Contact windows and losses. Capacity is HIDDEN from the sender: it only learns
+where the window ended from missing ACKs."""
+import random
+from dataclasses import dataclass
 from config import Config, DEFAULT
 
 
+@dataclass(frozen=True)
+class Window:
+    index: int
+    seed: int
+    start_s: int
+    duration_s: float
+    capacity_bytes: int     # never pass this to a strategy
+
+
 def generate_windows(seed: int, horizon_s: int, budget_bytes: int, cfg: Config = DEFAULT):
-    """Yield (start_s, budget_bytes) contact windows with random gaps, long outages, loss and cut-off flags.
-    Windows must not depend on sample_period_s: same seed, same windows."""
-    raise NotImplementedError  # Phase 1, Member 1
+    """Yield windows with random gaps and long outages. budget_bytes is the MEAN capacity."""
+    rng = random.Random(f"windows-{seed}")
+    lo, hi = cfg.window_dur_s
+    t, i = 0.0, 0
+    while True:
+        if rng.random() < cfg.outage_prob:
+            t += rng.uniform(cfg.outage_min_s, cfg.long_outage_s)
+        else:
+            t += rng.expovariate(1 / cfg.window_gap_mean_s)
+        if t >= horizon_s:
+            return
+        dur = rng.uniform(lo, hi)
+        yield Window(i, seed, int(t), dur, round(budget_bytes * dur / ((lo + hi) / 2)))
+        i += 1
+
+
+def deliver(frames, window: Window, cfg: Config = DEFAULT):
+    """Return (frames that arrived, bytes spent). A frame counts only if it fits entirely.
+    Loss draws depend on window and position, so strategies face the same luck."""
+    rng = random.Random(f"loss-{window.seed}-{window.index}")
+    arrived, used = [], 0
+    for frame in frames:
+        if used + len(frame) > window.capacity_bytes:
+            return arrived, window.capacity_bytes      # cut off mid-packet
+        used += len(frame)
+        if rng.random() >= cfg.packet_loss:
+            arrived.append(frame)
+    return arrived, used
+
+
+def ack_survives(window: Window, cfg: Config = DEFAULT) -> bool:
+    return random.Random(f"ack-{window.seed}-{window.index}").random() >= cfg.ack_loss
