@@ -94,7 +94,12 @@ def record(name="story", seed=0, capacity=None, loss=None, peak=4.3):
                 gate = dict(event=ev, stage=view.stage.name, curve=view.curve, missing=view.missing,
                             severity=view.alert.severity, peak=view.alert.peak_level_m,
                             status=view.alert.status.name, rmse=rmse)
-            rows.append(dict(type=p.type.name, layer=layer, event=p.event_id, seq=p.seq, bytes=len(f),
+            alert = None
+            if p.type == PacketType.ALERT:    # exactly what this frame carries
+                a = protocol.decode_alert(p.payload)
+                alert = dict(status=a.status.name, severity=a.severity, peak=a.peak_level_m, latest=a.latest_level_m,
+                             slope=a.slope_m_per_min, start=t - a.start_age_s, peakAt=t - a.peak_age_s)
+            rows.append(dict(alert=alert, type=p.type.name, layer=layer, event=p.event_id, seq=p.seq, bytes=len(f),
                              status=status, retx=retx, perByte=v, gain=None if v is None else v * len(f),
                              gate=gate, totals=dict(total), duplicates=shadow.duplicates))
         if len(d["sent"]) < len(frames):

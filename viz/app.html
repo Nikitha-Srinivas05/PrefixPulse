@@ -40,6 +40,7 @@
   <div><h3 class="mb-1">Sensor</h3><div id="level" class="h1 mb-0 num"></div></div>
   <div><div id="status" class="badge mb-2"></div><div class="wire" id="wire"></div></div>
   <div><h3 class="mb-1">Gateway</h3><div id="got" class="h1 mb-0"></div></div></div></div>
+ <h3>Events and their alerts</h3><div class="row row-cards mb-3" id="events"></div>
  <div class="card mb-3"><div class="card-header"><h3 class="card-title">Water level: measured by the sensor and rebuilt by the gateway</h3></div>
   <div class="card-body"><div class="chart"><canvas id="ch"></canvas></div></div></div>
  <div class="row row-cards"><div class="col-lg-7"><div class="card h-100"><div class="card-header"><h3 class="card-title">Connection windows</h3></div>
@@ -54,6 +55,16 @@ const RUNS=__DATA__,LIVE=__LIVE__,$=i=>document.getElementById(i);
 const COL={Alert:"#ff6b6b",L1:"#2dd4bf",L2:"#a78bfa",L3:"#e879f9",Background:"#8a9bb3",Status:"#e3c75a",Degradation:"#fb923c"};
 const WORD={ok:"delivered",lost:"lost in the channel",refused:"refused, parent missing",unsent:"did not fit in the window"};
 const kind=f=>f.type=="CURVE"?"L"+f.layer:f.type[0]+f.type.slice(1).toLowerCase();
+const ST={EARLY:"Early watch",CONFIRMED:"Confirmed",ACTIVE:"Confirmed",CLOSED:"Closed"},STC={EARLY:"bg-yellow-lt",CONFIRMED:"bg-red-lt",ACTIVE:"bg-red-lt",CLOSED:"bg-green-lt"};
+const name=f=>(f.alert?ST[f.alert.status]+" alert":kind(f))+(f.event?" · E"+f.event:"");
+const info=a=>`level ${a.latest.toFixed(2)} m, peak ${a.peak.toFixed(2)} m, severity ${a.severity}, ${a.slope>0?"+":""}${a.slope.toFixed(2)} m/min`;
+function events(done){
+ const ev={};for(const d of done)if(d.f.alert)(ev[d.f.event]??=[]).push(d);
+ $("events").innerHTML=Object.entries(ev).map(([id,list])=>{
+  const got=list.filter(d=>d.f.status=="ok").at(-1),a=(got||list.at(-1)).f.alert;
+  return`<div class="col-md-6"><div class="card"><div class="card-body"><div class="d-flex justify-content-between"><h3 class="mb-2">Event E${id}</h3>${got?`<span class="badge ${STC[a.status]}">${ST[a.status]}</span>`:'<span class="badge">Not received yet</span>'}</div>
+  <div>${got?"Gateway knows":"Sensor sent"}: ${info(a)}</div><div class="text-secondary">Started ${(a.start/3600).toFixed(2)} h, peak at ${(a.peakAt/3600).toFixed(2)} h</div>
+  <div class="d-flex flex-wrap gap-1 mt-2">${list.map(d=>`<span class="badge ${STC[d.f.alert.status]}">W${d.i+1} ${ST[d.f.alert.status]} ${d.f.status=="ok"?"✓":"✕"}</span>`).join("")}</div></div></div></div>`}).join("")||'<div class="col-12 text-secondary">No alert has been sent yet.</div>'}
 let run,F,k=0,timer,chart;
 function build(r){run=r;F=r.contacts.flatMap((c,i)=>c.frames.map(f=>({f,c,i})));k=0;stop();$("seek").max=F.length;render(false)}
 function render(animate){
@@ -71,11 +82,11 @@ function render(animate){
  $("got").textContent=gate?["Alert","Coarse","Refining","Complete"][s]:"Nothing";
  const off=cur&&cur.f.status=="unsent";$("wire").className="wire"+(off?" off":"");
  $("status").className="badge mb-2 "+(off?"bg-red-lt":"bg-teal-lt");$("status").textContent=!cur?"No window yet":off?"Window closed":`Window ${cur.i+1} open`;
- $("wire").innerHTML=cur&&!off?`<span class="pkt ${animate?(cur.f.status=="lost"?"drop":"go"):""}" style="background:${COL[kind(cur.f)]};${animate?"":"left:50%"}">${kind(cur.f)} ${cur.f.bytes} B</span>`:"";
+ $("wire").innerHTML=cur&&!off?`<span class="pkt ${animate?(cur.f.status=="lost"?"drop":"go"):""}" style="background:${COL[kind(cur.f)]};${animate?"":"left:50%"}">${name(cur.f)} · ${cur.f.bytes} B</span>`:"";
  let n=0;const max=Math.max(...run.contacts.map(c=>c.frames.reduce((a,f)=>a+f.bytes,0)));
- $("wins").innerHTML=run.contacts.map((c,i)=>`<div class="mb-2"><div class="d-flex justify-content-between"><span>Window ${i+1}</span><span class="text-secondary">${(c.t/3600).toFixed(1)} h${c.cut&&cur&&i<=cur.i?", cut short":""}</span></div><div class="win" style="width:${c.frames.reduce((a,f)=>a+f.bytes,0)/max*100}%">${c.frames.map(f=>{n++;return`<div style="flex:${f.bytes};background-color:${COL[kind(f)]}" class="${n<=k?"sent":""} ${n<=k&&f.status!="ok"?"bad":""} ${n==k?"cur":""}" title="${kind(f)}, ${f.bytes} B"></div>`}).join("")}</div></div>`).join("");
- $("log").innerHTML=done.slice().reverse().map(({f,i})=>`<div class="list-group-item d-flex gap-2 align-items-center"><span class="badge" style="background:${COL[kind(f)]}"></span><span>${kind(f)}, ${f.bytes} B${f.retx?" (resent)":""}</span><span class="ms-auto text-end ${f.status=="ok"?"text-secondary":"text-warning"}">W${i+1}: ${WORD[f.status]}</span></div>`).join("")||'<div class="list-group-item text-secondary">Frames appear here as they are attempted.</div>';
- draw(cur?now:0,gate)}
+ $("wins").innerHTML=run.contacts.map((c,i)=>`<div class="mb-2"><div class="d-flex justify-content-between"><span>Window ${i+1}</span><span class="text-secondary">${(c.t/3600).toFixed(1)} h${c.cut&&cur&&i<=cur.i?", cut short":""}</span></div><div class="win" style="width:${c.frames.reduce((a,f)=>a+f.bytes,0)/max*100}%">${c.frames.map(f=>{n++;return`<div style="flex:${f.bytes};background-color:${COL[kind(f)]}" class="${n<=k?"sent":""} ${n<=k&&f.status!="ok"?"bad":""} ${n==k?"cur":""}" title="${name(f)}, ${f.bytes} B"></div>`}).join("")}</div></div>`).join("");
+ $("log").innerHTML=done.slice().reverse().map(({f,i})=>`<div class="list-group-item d-flex gap-2 align-items-center"><span class="badge" style="background:${COL[kind(f)]}"></span><span>${name(f)}, ${f.bytes} B${f.retx?" (resent)":""}${f.alert?`<div class="text-secondary small">${info(f.alert)}</div>`:""}</span><span class="ms-auto text-end ${f.status=="ok"?"text-secondary":"text-warning"}">W${i+1}: ${WORD[f.status]}</span></div>`).join("")||'<div class="list-group-item text-secondary">Frames appear here as they are attempted.</div>';
+ events(done);draw(cur?now:0,gate)}
 function draw(now,gate){
  const pts=a=>a.map(r=>({x:r[0]/3600,y:r[1]})),end=run.readings.at(-1)[0]/3600;
  const data=[pts(run.readings.filter(r=>r[0]<=(now||run.contacts[0].t))),gate?pts(gate.curve):[],[{x:0,y:run.warn},{x:end,y:run.warn}]];
