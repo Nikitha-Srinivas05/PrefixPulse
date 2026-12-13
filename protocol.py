@@ -17,6 +17,13 @@ MAX_FRAME = DEFAULT.max_frame_bytes
 OVERHEAD = DEFAULT.overhead_bytes
 
 
+# CURVE and ALERT layer byte on the wire: [final:1][layer:3][chunk:4]. FINAL marks the last pending frame of an
+# event's whole representation (on an ALERT: no curve point is pending at all). It uses a previously unused bit, so frame sizes are unchanged.
+# decode() strips it into Packet.final, so Packet.layer keeps its Phase 3 meaning.
+FINAL_BIT = 0x80
+DEGRADED_FMT = "!B"          # DEGRADATION payload: level kept (1 = up to L2, 2 = L1, 3 = alert only)
+
+
 class DecodeError(Exception):
     pass
 
@@ -34,7 +41,8 @@ def encode(p: Packet) -> bytes:
     if not 0 <= p.flags <= 0xF:
         raise ValueError("flags must fit in 4 bits")
     head = struct.pack(HEADER_FMT, (int(p.type) << 4) | p.flags,
-                       p.device_id, p.contact_id, p.seq, p.event_id, p.layer)
+                       p.device_id, p.contact_id, p.seq, p.event_id,
+                       p.layer | (FINAL_BIT if p.final else 0))
     body = head + p.payload
     frame = body + struct.pack("!H", crc16_ccitt(body))
     if len(frame) > MAX_FRAME:
@@ -53,7 +61,9 @@ def decode(frame: bytes) -> Packet:
         ptype = PacketType(tf >> 4)
     except ValueError as e:
         raise DecodeError("bad type") from e
-    return Packet(ptype, dev, con, seq, ev, lay, body[6:], tf & 0xF)
+    final = ptype in (PacketType.CURVE, PacketType.ALERT) and bool(lay & FINAL_BIT)
+    return Packet(ptype, dev, con, seq, ev, lay & ~FINAL_BIT if final else lay, body[6:],
+                  tf & 0xF, final)
 
 
 # --- payload codecs ---------------------------------------------------------------
@@ -79,6 +89,11 @@ def _clamp(v, lo, hi):
 
 def _cm(level_m: float) -> int:
     return _clamp(round(level_m * 100), 0, 0xFFFF)
+
+
+def wire_level(level_m: float) -> float:
+    """The level the receiver will reconstruct for this reading (centimetre steps)."""
+    return _cm(level_m) / 100
 
 
 def encode_alert(a: Alert) -> bytes:
@@ -148,21 +163,33 @@ def decode_status(payload: bytes):
 
 
 MAX_ACK_BYTES = 16
-MAX_ACK_SEQS = (MAX_ACK_BYTES - 2) * 8      # 112: a sender must not queue more frames than this
+MAX_ACK_SEQS = (MAX_ACK_BYTES - 4) * 8      # 96: a sender must not queue more frames than this
+MAX_CHUNKS = 15      # curve chunks per event and layer in one contact (dependency count is 4 bits)
 
 
-def encode_ack(device_id: int, contact_id: int, seqs) -> bytes:
-    """[device][contact][bitmap of received sequence numbers]."""
+def frame_crc(frame: bytes) -> int:
+    return struct.unpack("!H", frame[-2:])[0]
+
+
+def encode_ack(device_id: int, contact_id: int, seqs, tag: int = 0) -> bytes:
+    """[device][contact][tag:2][bitmap of received sequence numbers].
+    tag = XOR of the CRCs of the acknowledged frames. The 1-byte contact id repeats every 256
+    contacts; the tag stops an old ACK from matching different frames sent under a reused id."""
     if max(seqs, default=0) >= MAX_ACK_SEQS:
         raise ValueError("sequence number does not fit in a 16 B ACK")
     bits = bytearray(max(seqs, default=-1) // 8 + 1)
     for s in seqs:
         bits[s // 8] |= 1 << (s % 8)
-    return bytes([device_id, contact_id]) + bytes(bits)
+    return struct.pack("!BBH", device_id, contact_id, tag) + bytes(bits)
 
 
 def decode_ack(ack: bytes):
-    if len(ack) < 2:
+    """(device, contact, seqs). The tag is read with ack_tag()."""
+    if len(ack) < 4:
         raise DecodeError("short ack")
-    seqs = [i * 8 + b for i, byte in enumerate(ack[2:]) for b in range(8) if byte >> b & 1]
+    seqs = [i * 8 + b for i, byte in enumerate(ack[4:]) for b in range(8) if byte >> b & 1]
     return ack[0], ack[1], seqs
+
+
+def ack_tag(ack: bytes) -> int:
+    return struct.unpack("!H", ack[2:4])[0]

@@ -28,6 +28,8 @@ class Config:
     sev_early: float = 0.3
 
     version_step_m: float = 0.10       # peak must rise this much to bump the event version
+    alert_latest_step_m: float = 0.10  # ALERT is re-offered if latest level moved this far
+    alert_slope_step: float = 0.05     # ...or slope moved this much (m per minute)
 
     # --- curve compression (vertical error, metres) ---
     eps_coarse: float = 0.30

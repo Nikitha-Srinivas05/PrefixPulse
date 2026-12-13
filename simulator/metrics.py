@@ -89,7 +89,7 @@ def alert_times(first: dict, truth, tol_s: int = 60):
     return delays, sum(1 for i, w in enumerate(rest) if i == 0 or w - rest[i - 1] > 300)
 
 
-def event_rmse(points: dict, true, truth):
+def event_rmse(points: dict, true, truth, near=None):
     """RMSE (m) of the server's linear reconstruction over one true event; None if it holds
     fewer than two points inside the event."""
     times = sorted(t for t in points if true.onset_s - 600 <= t <= true.end_s + 600)
@@ -98,4 +98,10 @@ def event_rmse(points: dict, true, truth):
     step = truth.step_s
     span = np.arange(true.onset_s // step, min(true.end_s // step + 1, len(truth.curve)))
     estimate = np.interp(span * step, times, [points[t] for t in times])
-    return float(np.sqrt(np.mean((np.asarray(truth.curve)[span] - estimate) ** 2)))
+    actual = np.asarray(truth.curve)[span]
+    keep = np.ones(len(actual), dtype=bool)
+    if near:                      # (levels, band): only samples close to a threshold
+        keep = np.any([np.abs(actual - level) <= near[1] for level in near[0]], axis=0)
+        if not keep.any():
+            return None
+    return float(np.sqrt(np.mean((actual[keep] - estimate[keep]) ** 2)))

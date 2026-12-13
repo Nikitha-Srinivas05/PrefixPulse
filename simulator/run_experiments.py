@@ -1,9 +1,10 @@
 """One command for the table and plots:
     python -m simulator.run_experiments            # 200 seeds
     python -m simulator.run_experiments --seeds 20 # quick check
-Writes results/summary.csv, compare.png, time_to_alert.png and storm.png."""
+Writes summary.csv and three plots to results/phase3_final/."""
 import argparse
 import csv
+import dataclasses
 import os
 from statistics import median
 
@@ -30,15 +31,18 @@ def simulate(cls, readings, windows, cfg=DEFAULT, on_contact=None):
             i += 1
         frames = node.plan_contact(cfg.plan_limit_bytes, w.start_s)
         sent, arrived, used = transmit(frames, w, cfg)
-        ack, acked = None, []
+        ack, acked, deferred = None, [], set()
         for n in arrived:
+            before = server.deferred
             ack = server.receive(frames[n], w.start_s) or ack
+            if server.deferred > before:
+                deferred.add(n)
         if ack:
             account.ack_bytes += len(ack)
             if ack_survives(w, cfg):
                 node.on_ack(ack)
                 acked = protocol.decode_ack(ack)[2]
-        account.contact(frames, sent, arrived, used, set(acked), w.start_s)
+        account.contact(frames, sent, arrived, used, set(acked), w.start_s, deferred)
         if on_contact:
             on_contact(node, server, w.start_s)
     return node, server, account
@@ -83,16 +87,19 @@ def evaluate(budget, seeds, cfg=DEFAULT):
         return {"delays": [], "delivered": 0, "quick": 0, "events": 0, "false": 0, "peak": [],
                 "critical": 0, "critical_got": 0, "watch": [], "watch_false": 0, "confirmed": [],
                 "confirmed_false": 0, "rmse_first": [], "rmse_final": [], "bg_age": [],
-                "fallbacks": 0, **{k: 0 for k in Account.KEYS + ("total_bytes",)}}
+                "fallbacks": 0, "rmse_threshold": [], **{k: 0 for k in Account.KEYS + ("total_bytes",)}}
 
-    totals = {c.name: empty() for c in STRATEGIES}
+    variants = [(c.name, c, cfg) for c in STRATEGIES]
+    variants.append(("ours_adaptive_w2", AdaptiveStrategy,
+                     dataclasses.replace(cfg, rdo_threshold_weight=2.0)))
+    totals = {name: empty() for name, _, _ in variants}
     for seed in range(seeds):
         readings, truth = generate_scenario(seed, cfg)
         windows = list(generate_windows(seed, HORIZON_S, budget, cfg))
-        for cls in STRATEGIES:
+        for name, cls, variant_cfg in variants:
             node, server, account, first, first_rmse, ages = one_run(
-                cls, readings, truth, windows, cfg)
-            t = totals[cls.name]
+                cls, readings, truth, windows, variant_cfg)
+            t = totals[name]
             m = warning_metrics(server.evidence, truth)
             t["delays"] += m["delays"]
             for key in ("delivered", "quick", "events", "false"):
@@ -110,6 +117,10 @@ def evaluate(budget, seeds, cfg=DEFAULT):
                 final = event_rmse(server.points, true, truth)
                 if final is not None:
                     t["rmse_final"].append(final)
+                near = event_rmse(server.points, true, truth,
+                                  ((cfg.l_warn, cfg.l_crit), cfg.near_threshold_band))
+                if near is not None:
+                    t["rmse_threshold"].append(near)
                 if k in first_rmse:
                     t["rmse_first"].append(first_rmse[k])
             t["peak"] += peak_errors(server.points, truth)
@@ -141,6 +152,7 @@ def evaluate(budget, seeds, cfg=DEFAULT):
         row.update({
             "median_peak_err_m": mid(t["peak"]),
             "rmse_first_m": mid(t["rmse_first"]), "rmse_final_m": mid(t["rmse_final"]),
+            "rmse_threshold_m": mid(t["rmse_threshold"]),
             "rmse_events_covered_%": round(100 * len(t["rmse_final"]) / t["events"], 1),
             "bg_age_median_min": mid(t["bg_age"], 60, 1),
             "rdo_fallbacks": t["fallbacks"],
@@ -175,7 +187,7 @@ def plot_time_to_alert(rows):
     fig.suptitle("Simulated. Solid: alerts from our sensor. Dashed: server-side detector on "
                  "baseline readings.", fontsize=10)
     fig.tight_layout()
-    fig.savefig("results/time_to_alert.png", dpi=130)
+    fig.savefig(f"{OUT}/time_to_alert.png", dpi=130)
 
 
 def plot(rows, cfg=DEFAULT):
@@ -192,7 +204,7 @@ def plot(rows, cfg=DEFAULT):
         ax.set_xlabel("mean window capacity (bytes)")
     axes[0].legend()
     fig.tight_layout()
-    fig.savefig("results/compare.png", dpi=130)
+    fig.savefig(f"{OUT}/compare.png", dpi=130)
 
     # one storm: what the server holds, FIFO against ours, same windows
     # demo seed: first one with no long outage, so the picture shows the whole run
@@ -217,14 +229,14 @@ def plot(rows, cfg=DEFAULT):
     axes[0].legend()
     axes[1].set_xlabel("hours")
     fig.tight_layout()
-    fig.savefig("results/storm.png", dpi=130)
+    fig.savefig(f"{OUT}/storm.png", dpi=130)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=DEFAULT.n_seeds)
     args = ap.parse_args()
-    os.makedirs("results", exist_ok=True)
+    os.makedirs(OUT, exist_ok=True)
     rows = []
     for budget in DEFAULT.budgets:
         rows += evaluate(budget, args.seeds)
@@ -232,8 +244,12 @@ def main():
     write_outputs(rows)
 
 
+OUT = "results/phase3_final"      # results/*.csv and *.png hold the earlier baseline
+
+
 def write_outputs(rows):
-    with open("results/summary.csv", "w", newline="") as f:
+    os.makedirs(OUT, exist_ok=True)
+    with open(f"{OUT}/summary.csv", "w", newline="") as f:
         out = csv.DictWriter(f, fieldnames=list(rows[0]))
         out.writeheader()
         out.writerows(rows)
@@ -244,7 +260,7 @@ def write_outputs(rows):
         print("  ".join(str(r[k]) for k in show))
     plot(rows)
     plot_time_to_alert(rows)
-    print("saved results/summary.csv, compare.png, time_to_alert.png, storm.png")
+    print(f"saved summary.csv, compare.png, time_to_alert.png, storm.png in {OUT}")
 
 
 if __name__ == "__main__":

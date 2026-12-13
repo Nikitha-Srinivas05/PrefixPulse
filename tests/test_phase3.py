@@ -80,11 +80,22 @@ def test_ack_is_at_most_16_bytes():
         protocol.encode_ack(1, 1, [protocol.MAX_ACK_SEQS])
 
 
+def lose_first(node, now):
+    """Deliver everything except frame 0, and return the ACK to the sensor."""
+    server = Server()
+    ack = None
+    node.resume.points.clear()            # keep frames queued behind the alert, so that
+    node.resume.background_t_s = -1       # there is evidence the alert itself went out
+    for f in node.plan_contact(LIMIT, now)[1:]:
+        ack = server.receive(f, now) or ack
+    node.on_ack(ack)
+
+
 def test_alert_retry_cap_demotes_but_keeps_the_alert():
     node, now = node_with_storm()
     for _ in range(DEFAULT.retry_cap + 1):                     # first send + 3 retries
-        node.plan_contact(LIMIT, now)
-    key = next(k for k in node.resume.attempts)
+        lose_first(node, now)
+    key = next(k for k in node.resume.failures)
     assert not node.resume.retries_exhausted((key[0], key[1], key[2] + 1))
     frames = node.plan_contact(LIMIT, now)
     assert node.resume.retries_exhausted(key)
@@ -97,7 +108,7 @@ def test_capped_alert_goes_behind_fresh_alerts_but_before_curves():
     for i, v in enumerate(levels):
         node.on_reading(Reading(i * 60, v))
     for _ in range(DEFAULT.retry_cap + 1):
-        node.plan_contact(LIMIT, 3300)
+        lose_first(node, 3300)
     for i, v in enumerate([3.2] * 3, start=55):                # event 2, lower peak
         node.on_reading(Reading(i * 60, v))
     packets = [protocol.decode(f) for f in node.plan_contact(LIMIT, 3420)]
@@ -132,8 +143,9 @@ def test_adaptive_keeps_classes_and_parents():
     assert sorted(f[6:-2] for f in frames) == sorted(f[6:-2] for f in fixed)
 
 
-def fine_spec(layer, times, n=0):
-    payload = protocol.encode_curve([(10000 - t, 0) for t in times])
+def fine_spec(layer, times, n=0, data=()):
+    level = {r.t_s: r.level_m for r in data}
+    payload = protocol.encode_curve([(10000 - t, round(level.get(t, 2.0) * 100)) for t in times])
     return Spec(PacketType.CURVE, 1, layer << 4 | n, payload, ("curve", 1, tuple(times), None))
 
 
@@ -141,8 +153,8 @@ def test_ranking_is_gain_per_encoded_byte_and_is_recomputed():
     # flat line known at the ends; bumps at 300 (big) and 700 (small)
     data = [Reading(t, {300: 4.0, 700: 2.5}.get(t, 2.0)) for t in range(0, 1001, 100)]
     known = {1: {0: 2.0, 1000: 2.0}}
-    small, big = fine_spec(2, [600, 700, 800]), fine_spec(2, [200, 300, 400], 1)
-    duplicate = fine_spec(2, [200, 300, 400], 2)
+    small, big = fine_spec(2, [600, 700, 800], data=data), fine_spec(2, [200, 300, 400], 1, data)
+    duplicate = fine_spec(2, [200, 300, 400], 2, data)
     trace = []
     order = scheduler.rank_fine_rdo([small, big, duplicate], {1: data}, known, trace=trace)
     assert order[0] is big and order[1] is small        # duplicate gains nothing once big is in
@@ -154,7 +166,7 @@ def test_ranking_is_gain_per_encoded_byte_and_is_recomputed():
 
 def test_l3_never_precedes_its_l2():
     data = [Reading(t, {500: 4.0}.get(t, 2.0)) for t in range(0, 1001, 100)]
-    parent, child = fine_spec(2, [100, 900]), fine_spec(3, [400, 500, 600])
+    parent, child = fine_spec(2, [100, 900], data=data), fine_spec(3, [400, 500, 600], data=data)
     order = scheduler.rank_fine_rdo([child, parent], {1: data}, {1: {0: 2.0, 1000: 2.0}})
     assert order == [parent, child]
 

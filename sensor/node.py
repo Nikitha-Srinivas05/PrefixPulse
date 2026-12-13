@@ -9,6 +9,7 @@ from config import Config, DEFAULT
 from sensor.builder import build_background, build_layers
 from sensor.detector import EventDetector
 from sensor.resume import ResumeState
+from sensor.retention import ALERT_ONLY, RetentionManager
 from sensor.scheduler import fairness_due, plan_contact_fixed, plan_contact_greedy
 
 PRE_EVENT_S = 600      # history kept from before a watch opened
@@ -23,6 +24,7 @@ class Spec:
     payload: bytes
     note: tuple          # (kind, event_id, what, item key) applied if ACKed
     flags: int = 0
+    final: bool = False
 
 
 class OurStrategy:
@@ -34,6 +36,11 @@ class OurStrategy:
         self.recent = deque(maxlen=cfg.buffer_capacity)
         self.events = {}                       # id -> (Event, readings) : protected evidence
         self.resume = ResumeState(device_id, cfg)
+        self.offered = {}                      # event id -> (start, last offered alert snapshot)
+        self.deferred_chunks = 0
+        self.retention = RetentionManager(cfg)
+        self.retained = {}                     # event id -> retention level (absent = raw)
+        self.dropped = []                      # (event id, start_t_s, reason): never silent
 
     # --- sensing ------------------------------------------------------------------
     def on_reading(self, reading) -> None:
@@ -47,52 +54,98 @@ class OurStrategy:
         if stored is None or stored[0] is not event:       # new event (ids wrap at 255)
             self.resume.alerts.pop(event.id, None)
             self.resume.points.pop(event.id, None)
+            self.resume.degraded.pop(event.id, None)
+            self.retained.pop(event.id, None)
             history = [r for r in self.recent if r.t_s >= event.start_t_s - PRE_EVENT_S]
             self.events[event.id] = (event, history)
             self._cap_events()
         else:
             stored[1].append(reading)
+        self.retention.enforce(self)
 
     def _cap_events(self):
-        while len(self.events) > self.cfg.e_max:           # Phase 4 replaces this with the ladder
+        while len(self.events) > self.cfg.e_max:
             victim = min(self.events.values(), key=lambda v: (v[0].severity, v[0].start_t_s))
             del self.events[victim[0].id]
+            self.retained.pop(victim[0].id, None)
+            self.dropped.append((victim[0].id, victim[0].start_t_s, "event cap"))
 
     # --- sending ------------------------------------------------------------------
-    def _signature(self, ev):
+    def _snapshot(self, ev, latest_m):
+        """The alert content that matters: (confirmed, closed, peak step, severity,
+        latest level, slope)."""
         return (ev.confirmed_t_s is not None, ev.status == EventStatus.CLOSED,
-                round(ev.peak_level_m / self.cfg.version_step_m))
+                round(ev.peak_level_m / self.cfg.version_step_m), round(ev.severity * 100),
+                protocol.wire_level(latest_m), round(ev.slope_m_per_min, 2))
 
-    def _curve_specs(self, ev, layer, points, now_s):
+    def _changed(self, old, new) -> bool:
+        """Small moves in latest level or slope are ignored; anything else is a change."""
+        return (old is None or old[:4] != new[:4]
+                or abs(new[4] - old[4]) >= self.cfg.alert_latest_step_m - 1e-9
+                or abs(new[5] - old[5]) >= self.cfg.alert_slope_step - 1e-9)
+
+    def _curve_specs(self, ev, layer, points, now_s, needs):
+        """needs: coarser frames of this event pending in this contact. Returns (specs, fits).
+        fits is False if this layer has more chunks than one contact can describe."""
         done = self.resume.points.get(ev.id, set())
         pending = [(now_s - t, cm, t) for t, cm in points if t not in done]
+        chunks = protocol.split_curve(pending)
+        fits = len(chunks) <= protocol.MAX_CHUNKS
+        if not fits:
+            self.deferred_chunks += len(chunks) - protocol.MAX_CHUNKS
+            chunks = chunks[:protocol.MAX_CHUNKS]      # the rest stay pending for later
+        flags = (len(chunks) if fits else 0) if layer == 1 else needs   # 0: never provably complete
         specs = []
-        for n, chunk in enumerate(protocol.split_curve(pending)):
+        for n, chunk in enumerate(chunks):
             times = tuple(t for _, _, t in chunk)
             payload = protocol.encode_curve([(age, cm) for age, cm, _ in chunk])
-            slot = layer << 4 | min(n, 15)
+            slot = layer << 4 | n
             key = self.resume.register(ev.id, slot, (ev.start_t_s, times))
             specs.append(Spec(PacketType.CURVE, ev.id, slot, payload,
-                              ("curve", ev.id, times, key)))
-        return specs
+                              ("curve", ev.id, times, key), flags))
+        return specs, fits
 
     def _specs(self, now_s):
         cfg = self.cfg
         order = sorted(self.events.values(), key=lambda v: (-v[0].severity, -v[0].start_t_s))
-        alerts, spent, layers = [], [], [[], [], []]
+        alerts, spent, layers, notices = [], [], [[], [], []], []
         for ev, readings in order:
-            if self.resume.alerts.get(ev.id) != self._signature(ev):
+            latest = readings[-1].level_m
+            alert_spec = None
+            snap = self._snapshot(ev, latest)
+            if self._changed(self.resume.alerts.get(ev.id), snap):
                 body = protocol.encode_alert(protocol.Alert(
                     ev.status, ev.severity, ev.peak_level_m, now_s - ev.peak_t_s,
-                    readings[-1].level_m, ev.slope_m_per_min, now_s - ev.start_t_s))
+                    latest, ev.slope_m_per_min, now_s - ev.start_t_s))
                 flags = protocol.FLAG_CONFIRMED if ev.confirmed_t_s is not None else 0
-                key = self.resume.register(ev.id, 0, (ev.start_t_s, self._signature(ev)))
-                spec = Spec(PacketType.ALERT, ev.id, 0, body,
-                            ("alert", ev.id, self._signature(ev), key), flags)
+                offered = self.offered.get(ev.id)
+                if offered is None or offered[0] != ev.start_t_s or self._changed(offered[1], snap):
+                    offered = self.offered[ev.id] = (ev.start_t_s, snap)
+                key = self.resume.register(ev.id, 0, offered)
+                spec = Spec(PacketType.ALERT, ev.id, 0, body, ("alert", ev.id, snap, key), flags)
                 # past the retry cap: behind the other alerts, still ahead of every curve
                 (spent if self.resume.retries_exhausted(key) else alerts).append(spec)
+                alert_spec = spec
+            level = self.retained.get(ev.id, 0)
+            if level and self.resume.degraded.get(ev.id) != level:
+                key = self.resume.register(ev.id, 255, (ev.start_t_s, level))
+                notices.append(Spec(PacketType.DEGRADATION, ev.id, 0, bytes([level]),
+                                    ("degraded", ev.id, level, key)))
+            if level >= ALERT_ONLY:
+                continue
+            needs, complete, event_specs = 0, True, []
             for i, points in enumerate(build_layers(readings, cfg)):
-                layers[i] += self._curve_specs(ev, i + 1, points, now_s)
+                # a child is queued only if every coarser frame can be named in its 4-bit count
+                if not complete or needs > protocol.MAX_CHUNKS:
+                    break
+                specs, complete = self._curve_specs(ev, i + 1, points, now_s, needs)
+                layers[i] += specs
+                event_specs += specs
+                needs += len(specs)
+            if event_specs and complete and not level:       # degraded data is never "complete"
+                event_specs[-1].final = True
+            elif not event_specs and complete and not level and alert_spec:
+                alert_spec.final = True       # everything else is ACKed: say so on the alert
 
         alerts += spent
         if not alerts and self.recent:
@@ -110,7 +163,7 @@ class OurStrategy:
             background = [Spec(PacketType.BACKGROUND, 0, 0, payload,
                                ("background", 0, quiet[-1].t_s,
                                 self.resume.register(0, 1, quiet[-1].t_s)))]
-        return alerts, layers[0], layers[1] + layers[2], background
+        return alerts, layers[0] + notices, layers[1] + layers[2], background
 
     def _order(self, budget_bytes, specs, due):
         return plan_contact_fixed(budget_bytes, *specs, due, self.cfg)
@@ -123,8 +176,8 @@ class OurStrategy:
         for seq, spec in enumerate(queue[:protocol.MAX_ACK_SEQS]):
             frames.append(protocol.encode(Packet(
                 spec.type, self.device_id, self.resume.contact, seq,
-                spec.event_id, spec.layer, spec.payload, spec.flags)))
-            self.resume.queued(seq, spec.note)
+                spec.event_id, spec.layer, spec.payload, spec.flags, spec.final)))
+            self.resume.queued(seq, spec.note, protocol.frame_crc(frames[-1]))
         return frames
 
     def reboot(self) -> None:
@@ -151,7 +204,7 @@ class AdaptiveStrategy(OurStrategy):
         known = {}                                  # ACKed points, then L1 queued ahead
         for ev_id in {s.event_id for s in fine}:
             times = set(self.resume.points.get(ev_id, ()))
-            times |= {t for s in coarse if s.event_id == ev_id for t in s.note[2]}
+            times |= {t for s in coarse if s.event_id == ev_id and s.type == PacketType.CURVE for t in s.note[2]}
             known[ev_id] = {r.t_s: r.level_m for r in readings[ev_id] if r.t_s in times}
         return plan_contact_greedy(budget_bytes, alerts, coarse, fine, background, due,
                                    readings, known, self.cfg, self._count_fallback)

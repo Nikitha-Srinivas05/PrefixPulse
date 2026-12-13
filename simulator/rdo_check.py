@@ -65,9 +65,9 @@ def evaluate(seeds, noise, cfg=DEFAULT):
 
 
 def main():
-    os.makedirs("results", exist_ok=True)
+    os.makedirs("results/phase3_final", exist_ok=True)
     rows = evaluate(200, DEFAULT.noise_std_m) + evaluate(200, 0.10)
-    with open("results/rdo_check.csv", "w", newline="") as f:
+    with open("results/phase3_final/rdo_check.csv", "w", newline="") as f:
         out = csv.DictWriter(f, fieldnames=list(rows[0]))
         out.writeheader()
         out.writerows(rows)

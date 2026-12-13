@@ -56,6 +56,8 @@ Times in packets are seconds before transmit (uint32 age; no clock sync). Levels
 Overhead 8 B, frame at most 50 B. ALERT payload 15 B (23 B frame). CURVE payload: 4 B base age plus up to 8 points of 4 B. ACK downlink: device, contact id, then a bitmap of received sequence numbers; the sensor maps each number back to what it sent. An item is (event id, layer, version) with state UNSENT, SENT_UNACKED or ACKED.
 
 ## 5. Algorithms
+Phase 3 changed the ACK format, retry counting and parent handling. Where this section differs, `docs/PHASE3.md` is correct.
+
 ### 5.1 Event detector
 - EWMA with a 60 s half-life; slope over the last 120 s, in metres per minute.
 - Surge condition: level >= L_warn, or slope >= s_hi with the raw level not fallen back.

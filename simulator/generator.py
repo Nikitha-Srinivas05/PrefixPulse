@@ -41,7 +41,8 @@ def _bump(t, start, rise, fall, height):
     return 0.0
 
 
-def generate_scenario(seed: int, cfg: Config = DEFAULT, horizon_s: int = HORIZON_S):
+def generate_scenario(seed: int, cfg: Config = DEFAULT, horizon_s: int = HORIZON_S,
+                      duration_scale: float = 1.0, height_scale: float = 1.0):
     """Return (readings, truth): one each of flash, slow, surge, spike and overlapping."""
     rng = random.Random(f"scenario-{seed}")
     step = cfg.truth_step_s
@@ -68,6 +69,11 @@ def generate_scenario(seed: int, cfg: Config = DEFAULT, horizon_s: int = HORIZON
             parts = [(0, half, half, rng.uniform(3.2, 3.8))]
         else:
             parts = [(0, 600, 900, rng.uniform(3.4, 3.8)), (1200, 600, 3600, rng.uniform(3.8, 4.4))]
+        # sweep knobs, applied after the random draws so scale 1.0 reproduces Phase 3 exactly
+        if duration_scale != 1.0 or height_scale != 1.0:
+            s = lambda v: int(round(v * duration_scale / step)) * step
+            parts = [(s(off), s(rise), s(fall), 2.0 + (peak - 2.0) * height_scale)
+                     for off, rise, fall, peak in parts]
         end = start + max(off + rise + fall for off, rise, fall, _ in parts)
         for i in range(start // step, min(end // step + 1, len(curve))):
             t = i * step

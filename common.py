@@ -71,3 +71,4 @@ class Packet:
     layer: int
     payload: bytes = b""
     flags: int = 0                 # 4 bits
+    final: bool = False            # CURVE: last pending frame; ALERT: no curve points pending

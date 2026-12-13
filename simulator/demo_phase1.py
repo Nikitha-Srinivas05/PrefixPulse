@@ -19,7 +19,7 @@ def run(cls, readings, windows, cfg=DEFAULT):
         frames_in += len(arrived)
         spent += used
         if ack_survives(w, cfg):
-            s.on_ack(bytes(protocol.decode(f).seq for f in arrived))
+            s.on_ack(protocol.encode_ack(1, s.contact, [protocol.decode(f).seq for f in arrived]))
     return frames_in, spent
 
 

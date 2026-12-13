@@ -1,10 +1,7 @@
 """Turns an event's readings into progressive PLA layers, and quiet data into a summary.
 Points are (t_s, level_cm) with ABSOLUTE times; ages are computed when a frame is made."""
 from config import Config, DEFAULT
-
-
-def _cm(level_m: float) -> int:
-    return max(0, min(0xFFFF, round(level_m * 100)))
+from protocol import _cm
 
 
 def simplify(readings, eps: float, cfg: Config = DEFAULT) -> set:
