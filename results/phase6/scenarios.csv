@@ -1,0 +1,9 @@
+scenario,expected,observed,result
+1 normal,EARLY WATCH then CONFIRMED; gateway reaches COMPLETE,"detector ['EARLY_WATCH', 'CONFIRMED']; final ['COMPLETE']; 7 gateway updates",PASS
+2 severe bandwidth (40 B),alert goes first; priority order held; useful partial state,40 B windows; first frame ALERT; priority violations 0; final ['ALERT_ONLY'],PASS
+3 repeated interruption,resume with losses; no duplicate events; completes,"21 cut-offs, 12 lost ACKs, 9 duplicates suppressed, 1 event(s) at gateway, complete=True",PASS
+4 critical during congestion,critical alert is the first frame,first frame: ALERT of event 2 (critical event is 2),PASS
+5 multiple events,"10 events, more than the 8-event store; all delivered","10 floods: 10 alerts, 10 complete, peak stored events 8",PASS
+6 partial reconstruction,"alert + L1 usable, refinements reported missing","stage COARSE, 6 points, missing ['refinements_pending']",PASS
+7 recovery after 72 h,earlier points unchanged; completes,after a 72 h outage: ['COMPLETE']; 6 early points unchanged; duplicates 0,PASS
+8 long running,"bounded events, readings, sender state; all alerts delivered","30 days: 120/120 alerts, 120 complete; peaks: 8 events, 514 readings, 752 sender states, 9 queued frames; 145 duplicates; byte accounting consistent=True",PASS

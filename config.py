@@ -54,6 +54,10 @@ class Config:
     # --- adaptive scheduler (rate-distortion ordering of L2/L3 only) ---
     rdo_threshold_weight: float = 1.0  # weight of samples near l_warn/l_crit; 1.0 = plain MSE
 
+    # --- integration (Phase 6) ---
+    status_yields: bool = False       # True: a STATUS heartbeat waits behind pending L1/fine curves (ablation)
+    pre_event_s: int = 600            # history kept from before a watch opened
+
     # --- retention ---
     buffer_capacity: int = 1440        # raw readings: fixed memory (24 h at 60 s)
     bin_min_s: int = 300               # shortest min/max/last bin

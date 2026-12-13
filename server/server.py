@@ -91,6 +91,9 @@ class Server:
         if p.type == PacketType.ALERT:
             status, severity, peak, peak_t = body[:4]
             confirmed = bool(p.flags & protocol.FLAG_CONFIRMED)
+            known = self.starts.get(p.event_id)
+            if known and body[6] > max(known):
+                self._new_occupant(p.event_id, body[6])
             held = self.alerts.get(p.event_id)
             if held is None or t_s >= held[2]:        # an older alert never replaces a newer one
                 self.alerts[p.event_id] = (protocol.decode_alert(p.payload), confirmed, t_s)
@@ -109,6 +112,17 @@ class Server:
                 self._see(p.event_id, t_s, when, cm / 100)
         elif p.type == PacketType.DEGRADATION:
             self.degraded[p.event_id] = max(self.degraded.get(p.event_id, 0), p.payload[0])
+
+    def _new_occupant(self, event_id, start_t_s):
+        """The one-byte id was reused (an event keeps one start time for life). Forget the old
+        event's curve and proofs; points already in self.points stay as history."""
+        held = self.event_points.get(event_id, {})
+        for t in [t for t in held if t < start_t_s - self.cfg.pre_event_s]:
+            del held[t]
+        for layer in (1, 2):
+            self._proven.pop((event_id, layer), None)
+        for table in (self.complete_t, self.degraded, self.starts, self.newest):
+            table.pop(event_id, None)
 
     def _ack(self):
         if not self._seqs:

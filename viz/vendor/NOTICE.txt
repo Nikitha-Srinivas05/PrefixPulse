@@ -1,0 +1,2 @@
+Tabler 1.0.0 (https://github.com/tabler/tabler), MIT License, Copyright (c) 2018-2025 The Tabler Authors.
+Chart.js 4.4.1 (https://github.com/chartjs/Chart.js), MIT License, see LICENSE-chartjs.md.

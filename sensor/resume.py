@@ -28,6 +28,9 @@ class ResumeState:
         """Key for this content; a changed content gets a new version."""
         old, version = self.slots.get((event_id, layer), (None, 0))
         if content != old:
+            # a superseded version can no longer be sent or ACKed: forget it (bounded memory)
+            self.states.pop((event_id, layer, version), None)
+            self.failures.pop((event_id, layer, version), None)
             version += 1
             self.slots[(event_id, layer)] = (content, version)
         key = (event_id, layer, version)

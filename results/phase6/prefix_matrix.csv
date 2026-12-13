@@ -1,0 +1,17 @@
+scheduler,cut,capacity_B,frames_received,L1/L2/L3_frames,identifiable,stage,coarse_valid,refinement_points,fine_reconstruction,missing,rmse_m,points_held,last_valid_preserved,resumes_to_complete,resume_contacts
+ours_fixed,before alert,22,0/7,0/0/0,False,NOTHING,False,0,False,alert+coarse+refinements_pending,,0,True,True,1
+ours_fixed,immediately after alert,23,1/7,0/0/0,True,ALERT_ONLY,False,0,False,coarse+refinements_pending,,0,True,True,1
+ours_fixed,during L1,41,1/7,0/0/0,True,ALERT_ONLY,False,0,False,coarse+refinements_pending,,0,True,True,1
+ours_fixed,immediately after L1,59,2/7,1/0/0,True,COARSE,True,0,False,refinements_pending,0.0714,6,True,True,1
+ours_fixed,during L2,111,3/7,1/1/0,True,PARTIAL_FINE,True,8,True,refinements_pending,0.0398,14,True,True,1
+ours_fixed,between L2 and L3,119,4/7,1/2/0,True,PARTIAL_FINE,True,9,True,refinements_pending,0.0332,15,True,True,1
+ours_fixed,during L3,171,5/7,1/2/1,True,PARTIAL_FINE,True,17,True,refinements_pending,0.016,23,True,True,1
+ours_fixed,after complete transmission,223,7/7,1/2/2,True,COMPLETE,True,18,True,none,0.0056,24,True,True,0
+ours_adaptive,before alert,22,0/7,0/0/0,False,NOTHING,False,0,False,alert+coarse+refinements_pending,,0,True,True,1
+ours_adaptive,immediately after alert,23,1/7,0/0/0,True,ALERT_ONLY,False,0,False,coarse+refinements_pending,,0,True,True,1
+ours_adaptive,during L1,41,1/7,0/0/0,True,ALERT_ONLY,False,0,False,coarse+refinements_pending,,0,True,True,1
+ours_adaptive,immediately after L1,59,2/7,1/0/0,True,COARSE,True,0,False,refinements_pending,0.0714,6,True,True,1
+ours_adaptive,during L2,97,3/7,1/1/0,True,PARTIAL_FINE,True,1,True,refinements_pending,0.059,7,True,True,1
+ours_adaptive,between L2 and L3,119,4/7,1/2/0,True,PARTIAL_FINE,True,9,True,refinements_pending,0.0332,15,True,True,1
+ours_adaptive,during L3,171,5/7,1/2/1,True,PARTIAL_FINE,True,17,True,refinements_pending,0.016,23,True,True,1
+ours_adaptive,after complete transmission,223,7/7,1/2/2,True,COMPLETE,True,18,True,none,0.0056,24,True,True,0

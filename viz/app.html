@@ -1,0 +1,121 @@
+<!doctype html><html lang="en" data-bs-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>PrefixPulse</title>
+<style>__CSS__</style>
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ctl .form-select{width:auto}
+.num{font-variant-numeric:tabular-nums}
+.chart{position:relative;height:clamp(240px,42vh,420px)}
+.link-row{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:12px;text-align:center}
+.wire{position:relative;height:64px;border-bottom:3px dashed var(--tblr-primary)}
+.wire.off{border-color:var(--tblr-danger);opacity:.6}
+.pkt{position:absolute;bottom:-14px;left:0;padding:3px 10px;border-radius:6px;color:#08131f;font-weight:600;white-space:nowrap;transform:translateX(-50%)}
+.go{animation:go .55s ease-in-out forwards}.drop{animation:drop .55s ease-in forwards}
+@keyframes go{from{left:8%}to{left:92%}}@keyframes drop{from{left:8%;bottom:-14px;opacity:1}to{left:50%;bottom:-60px;opacity:0}}
+.win{display:flex;gap:2px;height:28px}.win div{min-width:4px;border-radius:3px;opacity:.18}
+.win div.sent{opacity:1}.win div.bad{background-image:repeating-linear-gradient(45deg,transparent 0 4px,#000a 4px 8px)}
+.win div.cur{outline:2px solid var(--tblr-body-color)}
+.log{max-height:320px;overflow:auto}
+@media(max-width:576px){.link-row{grid-template-columns:1fr 1.4fr 1fr;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.go,.drop{animation:none;left:50%}}
+</style></head><body><div class="page">
+<header class="navbar d-print-none"><div class="container-xl gap-2">
+ <span class="navbar-brand">PrefixPulse</span>
+ <div class="ctl ms-auto">
+  <select id="sc" class="form-select" aria-label="Scenario"></select>
+  <button id="back" class="btn" aria-label="Step back">‹</button><button id="play" class="btn btn-primary">Play</button><button id="fwd" class="btn" aria-label="Step forward">›</button>
+  <select id="sp" class="form-select" aria-label="Speed"><option value="1400">Slow</option><option value="750" selected>Normal</option><option value="350">Fast</option></select>
+  <button id="theme" class="btn">Light / dark</button>
+ </div></div></header>
+<main class="page-wrapper"><div class="page-body"><div class="container-xl">
+ <div class="card mb-3" id="live"><div class="card-body ctl">
+  <label>Window bytes <input id="cap" type="number" min="24" class="form-control" placeholder="scenario"></label>
+  <label>Packet loss (0 to 1) <input id="loss" type="number" min="0" max="1" step=".1" class="form-control" placeholder="scenario"></label>
+  <label>Flood peak (m) <input id="peak" type="number" step=".1" value="4.3" class="form-control"></label>
+  <button id="run" class="btn btn-primary align-self-end">Run simulation</button><span id="err" class="text-danger" role="alert"></span></div></div>
+ <input id="seek" type="range" class="form-range mb-2" min="0" aria-label="Frames attempted">
+ <p id="say" class="lead" aria-live="polite"></p>
+ <ul class="steps steps-counter mb-3" id="stage"></ul>
+ <div class="row row-cards mb-3" id="kpi"></div>
+ <div class="card mb-3"><div class="card-body link-row">
+  <div><h3 class="mb-1">Sensor</h3><div id="level" class="h1 mb-0 num"></div></div>
+  <div><div id="status" class="badge mb-2"></div><div class="wire" id="wire"></div></div>
+  <div><h3 class="mb-1">Gateway</h3><div id="got" class="h1 mb-0"></div></div></div></div>
+ <div class="card mb-3"><div class="card-header"><h3 class="card-title">Water level: measured by the sensor and rebuilt by the gateway</h3></div>
+  <div class="card-body"><div class="chart"><canvas id="ch"></canvas></div></div></div>
+ <div class="row row-cards"><div class="col-lg-7"><div class="card h-100"><div class="card-header"><h3 class="card-title">Connection windows</h3></div>
+  <div class="card-body"><div id="wins"></div><div id="legend" class="d-flex flex-wrap gap-3 mt-3"></div>
+  <div class="text-secondary mt-2">Faded: waiting. Striped: lost or refused. Width shows frame size.</div></div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header"><h3 class="card-title">Event log</h3></div><div class="list-group list-group-flush log" id="log"></div></div></div></div>
+ <p class="text-secondary mt-3">Simulation with synthetic data. Bytes are modelled, not LoRa airtime.</p>
+</div></div></main></div>
+<script>__CHART__</script>
+<script>
+const RUNS=__DATA__,LIVE=__LIVE__,$=i=>document.getElementById(i);
+const COL={Alert:"#ff6b6b",L1:"#2dd4bf",L2:"#a78bfa",L3:"#e879f9",Background:"#8a9bb3",Status:"#e3c75a",Degradation:"#fb923c"};
+const WORD={ok:"delivered",lost:"lost in the channel",refused:"refused, parent missing",unsent:"did not fit in the window"};
+const kind=f=>f.type=="CURVE"?"L"+f.layer:f.type[0]+f.type.slice(1).toLowerCase();
+let run,F,k=0,timer,chart;
+function build(r){run=r;F=r.contacts.flatMap((c,i)=>c.frames.map(f=>({f,c,i})));k=0;stop();$("seek").max=F.length;render(false)}
+function render(animate){
+ const done=F.slice(0,k),cur=done.at(-1),c=cur?cur.c:run.contacts[0];let gate,tot={},dup=0;
+ for(const {f} of done){gate=f.gate||gate;tot=f.totals;dup=f.duplicates}
+ const now=cur?c.t:0,seen=run.readings.filter(r=>r[0]<=(cur?now:c.t)),cross=run.readings.find(r=>r[1]>=run.warn),al=done.find(d=>d.f.type=="ALERT"&&d.f.status=="ok");
+ $("seek").value=k;
+ $("say").textContent=!cur?"The sensor is waiting for a connection. Press Play.":!gate?"The gateway has no alert yet.":`Gateway has event ${gate.event}, severity ${gate.severity}, peak ${gate.peak.toFixed(2)} m. Missing: ${gate.missing.join(", ").replaceAll("_"," ")||"nothing from the compressed curve"}.`;
+ const s=gate?["ALERT_ONLY","COARSE","PARTIAL_FINE","COMPLETE"].indexOf(gate.stage):-1;
+ $("stage").className="steps steps-counter mb-3 "+(s>=2?"steps-purple":"steps-teal");
+ $("stage").innerHTML=["Alert","Coarse curve","Refining","Complete"].map((n,i)=>`<li class="step-item ${i==Math.max(s,0)?"active":""}" ${s<0?'style="opacity:.4"':""}>${n}</li>`).join("");
+ $("kpi").innerHTML=[["Bytes on air",(tot.bytes||0)+" B"],["Frames sent",tot.sent||0],["Retransmitted",tot.retx||0],["Duplicates ignored",dup],["First alert delay",al&&cross?Math.round((al.c.t-cross[0])/60)+" min":"Pending"],["Error (RMSE)",gate&&gate.rmse!=null?(gate.rmse*100).toFixed(1)+" cm":"Pending"]]
+  .map(([a,b])=>`<div class="col-6 col-md-4 col-xl-2"><div class="card card-sm"><div class="card-body"><div class="text-secondary">${a}</div><div class="h2 mb-0 num">${b}</div></div></div></div>`).join("");
+ $("level").textContent=seen.length?seen.at(-1)[1].toFixed(2)+" m":"";
+ $("got").textContent=gate?["Alert","Coarse","Refining","Complete"][s]:"Nothing";
+ const off=cur&&cur.f.status=="unsent";$("wire").className="wire"+(off?" off":"");
+ $("status").className="badge mb-2 "+(off?"bg-red-lt":"bg-teal-lt");$("status").textContent=!cur?"No window yet":off?"Window closed":`Window ${cur.i+1} open`;
+ $("wire").innerHTML=cur&&!off?`<span class="pkt ${animate?(cur.f.status=="lost"?"drop":"go"):""}" style="background:${COL[kind(cur.f)]};${animate?"":"left:50%"}">${kind(cur.f)} ${cur.f.bytes} B</span>`:"";
+ let n=0;const max=Math.max(...run.contacts.map(c=>c.frames.reduce((a,f)=>a+f.bytes,0)));
+ $("wins").innerHTML=run.contacts.map((c,i)=>`<div class="mb-2"><div class="d-flex justify-content-between"><span>Window ${i+1}</span><span class="text-secondary">${(c.t/3600).toFixed(1)} h${c.cut&&cur&&i<=cur.i?", cut short":""}</span></div><div class="win" style="width:${c.frames.reduce((a,f)=>a+f.bytes,0)/max*100}%">${c.frames.map(f=>{n++;return`<div style="flex:${f.bytes};background-color:${COL[kind(f)]}" class="${n<=k?"sent":""} ${n<=k&&f.status!="ok"?"bad":""} ${n==k?"cur":""}" title="${kind(f)}, ${f.bytes} B"></div>`}).join("")}</div></div>`).join("");
+ $("log").innerHTML=done.slice().reverse().map(({f,i})=>`<div class="list-group-item d-flex gap-2 align-items-center"><span class="badge" style="background:${COL[kind(f)]}"></span><span>${kind(f)}, ${f.bytes} B${f.retx?" (resent)":""}</span><span class="ms-auto text-end ${f.status=="ok"?"text-secondary":"text-warning"}">W${i+1}: ${WORD[f.status]}</span></div>`).join("")||'<div class="list-group-item text-secondary">Frames appear here as they are attempted.</div>';
+ draw(cur?now:0,gate)}
+function draw(now,gate){
+ const pts=a=>a.map(r=>({x:r[0]/3600,y:r[1]})),end=run.readings.at(-1)[0]/3600;
+ const data=[pts(run.readings.filter(r=>r[0]<=(now||run.contacts[0].t))),gate?pts(gate.curve):[],[{x:0,y:run.warn},{x:end,y:run.warn}]];
+ if(!chart){Chart.defaults.color="#8a9bb3";Chart.defaults.borderColor="#8a9bb333";
+  chart=new Chart($("ch"),{type:"line",data:{datasets:[
+   {label:"Sensor has measured",borderColor:"#8a9bb3",backgroundColor:"#3b82f622",fill:true,pointRadius:0,borderWidth:2},
+   {label:"Gateway has rebuilt",borderColor:"#2dd4bf",backgroundColor:"#2dd4bf",pointRadius:4,borderWidth:4},
+   {label:"Warning level",borderColor:"#fb923c",borderDash:[7,6],pointRadius:0,borderWidth:2}]},
+   options:{animation:false,maintainAspectRatio:false,interaction:{mode:"nearest",intersect:false},scales:{x:{type:"linear",title:{display:true,text:"Hours"}},y:{title:{display:true,text:"Water level (m)"}}}}})}
+ chart.data.datasets.forEach((d,i)=>d.data=data[i]);chart.options.scales.x.max=end;chart.update()}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="Play"}
+function go(d){k=Math.max(0,Math.min(F.length,k+d));render(d>0)}
+function start(){if(k>=F.length)k=0;$("play").textContent="Pause";go(1);timer=setInterval(()=>k<F.length?go(1):stop(),+$("sp").value)}
+$("play").onclick=()=>timer?stop():start();$("sp").onchange=()=>{if(timer){stop();start()}};
+$("fwd").onclick=()=>{stop();go(1)};$("back").onclick=()=>{stop();go(-1)};
+$("seek").oninput=e=>{stop();k=+e.target.value;render(false)};
+$("theme").onclick=()=>{const h=document.documentElement;h.dataset.bsTheme=h.dataset.bsTheme=="dark"?"light":"dark"};
+$("legend").innerHTML=Object.entries(COL).map(([n,c])=>`<span><span class="badge me-1" style="background:${c}"></span>${n}</span>`).join("");
+for(const n in RUNS)$("sc").add(new Option(RUNS[n].title,n));
+$("sc").onchange=()=>build(RUNS[$("sc").value]);
+$("live").hidden=!LIVE;
+let py;
+async function inBrowser(p){
+ if(!py)py=(async()=>{
+  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";s.onload=ok;s.onerror=()=>no(Error("could not download Python, check your internet"));document.head.append(s)});
+  const P=await loadPyodide();await P.loadPackage("numpy");
+  const z=await fetch("sim.zip");if(!z.ok)throw Error("sim.zip not found");
+  P.unpackArchive(await z.arrayBuffer(),"zip");return P})().catch(e=>{py=null;throw e});
+ const P=await py;P.globals.set("args",JSON.stringify(p));
+ return JSON.parse(P.runPython(`
+import json
+from viz.record import record
+a = json.loads(args)
+json.dumps(record(a["name"], capacity=int(a["capacity"]) if a["capacity"] else None,
+                  loss=float(a["loss"]) if a["loss"] else None, peak=float(a["peak"] or 4.3)))
+`))}
+async function onServer(p){const r=await fetch("/run?"+new URLSearchParams(p));if(!r.ok)throw Error(await r.text());return r.json()}
+$("run").onclick=async()=>{$("err").textContent="";$("run").classList.add("btn-loading");$("run").disabled=true;
+ const p={name:$("sc").value,capacity:$("cap").value,loss:$("loss").value,peak:$("peak").value};
+ try{build(await(LIVE=="browser"?inBrowser(p):onServer(p)))}catch(e){$("err").textContent="Run failed: "+e.message.trim().split("\n").pop()}
+ $("run").classList.remove("btn-loading");$("run").disabled=false};
+build(RUNS.story);
+</script></body></html>

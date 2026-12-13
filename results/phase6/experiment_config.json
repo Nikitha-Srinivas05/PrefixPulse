@@ -1,0 +1,451 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199
+  ],
+  "configs": {
+    "base": [
+      100,
+      {},
+      {}
+    ],
+    "capacity_40": [
+      40,
+      {},
+      {}
+    ],
+    "capacity_60": [
+      60,
+      {},
+      {}
+    ],
+    "capacity_150": [
+      150,
+      {},
+      {}
+    ],
+    "capacity_300": [
+      300,
+      {},
+      {}
+    ],
+    "duration_fixed_6s": [
+      100,
+      {
+        "window_dur_s": [
+          6.0,
+          6.0
+        ]
+      },
+      {}
+    ],
+    "duration_wide_1_11s": [
+      100,
+      {
+        "window_dur_s": [
+          1.0,
+          11.0
+        ]
+      },
+      {}
+    ],
+    "gap_30min": [
+      100,
+      {
+        "window_gap_mean_s": 1800.0
+      },
+      {}
+    ],
+    "gap_4h": [
+      100,
+      {
+        "window_gap_mean_s": 14400.0
+      },
+      {}
+    ],
+    "event_duration_x0.5": [
+      100,
+      {},
+      {
+        "duration_scale": 0.5
+      }
+    ],
+    "event_duration_x2": [
+      100,
+      {},
+      {
+        "duration_scale": 2.0
+      }
+    ],
+    "event_height_x0.8": [
+      100,
+      {},
+      {
+        "height_scale": 0.8
+      }
+    ],
+    "event_height_x1.3": [
+      100,
+      {},
+      {
+        "height_scale": 1.3
+      }
+    ],
+    "refinements_fewer": [
+      100,
+      {
+        "eps_mid": 0.2,
+        "eps_fine": 0.06
+      },
+      {}
+    ],
+    "refinements_more": [
+      100,
+      {
+        "eps_mid": 0.05,
+        "eps_fine": 0.015
+      },
+      {}
+    ],
+    "stable_channel": [
+      100,
+      {
+        "packet_loss": 0.0,
+        "ack_loss": 0.0,
+        "outage_prob": 0.0
+      },
+      {}
+    ],
+    "unstable_channel": [
+      100,
+      {
+        "packet_loss": 0.2,
+        "ack_loss": 0.5,
+        "outage_prob": 0.1
+      },
+      {}
+    ],
+    "recovery_1_6h": [
+      100,
+      {
+        "outage_min_s": 3600,
+        "long_outage_s": 21600,
+        "outage_prob": 0.15
+      },
+      {}
+    ],
+    "recovery_1_3d": [
+      100,
+      {
+        "outage_min_s": 86400,
+        "long_outage_s": 259200,
+        "outage_prob": 0.15
+      },
+      {}
+    ],
+    "event_frequency_x2": [
+      100,
+      {},
+      {
+        "horizon_s": 129600
+      }
+    ],
+    "event_frequency_x0.5": [
+      100,
+      {},
+      {
+        "horizon_s": 518400
+      }
+    ]
+  },
+  "strategies": {
+    "fifo_reference": [
+      "fifo",
+      {}
+    ],
+    "B1_fixed": [
+      "ours_fixed",
+      {}
+    ],
+    "B3_adaptive_rdo": [
+      "ours_adaptive",
+      {}
+    ],
+    "ablation_status_yields": [
+      "ours_adaptive",
+      {
+        "status_yields": true
+      }
+    ]
+  },
+  "defaults": {
+    "sample_period_s": 60,
+    "sensitivity_periods_s": [
+      10,
+      30,
+      60,
+      300
+    ],
+    "truth_step_s": 10,
+    "ewma_halflife_s": 60,
+    "slope_window_s": 120,
+    "confirm_window_s": 300,
+    "confirm_fraction": 0.6,
+    "min_confirm_readings": 3,
+    "l_warn": 3.0,
+    "l_crit": 4.0,
+    "s_hi": 0.15,
+    "quiet_s": 900,
+    "hysteresis_m": 0.2,
+    "merge_gap_s": 1200,
+    "sev_crit": 1.0,
+    "sev_warn": 0.6,
+    "sev_early": 0.3,
+    "version_step_m": 0.1,
+    "alert_latest_step_m": 0.1,
+    "alert_slope_step": 0.05,
+    "eps_coarse": 0.3,
+    "eps_mid": 0.1,
+    "eps_fine": 0.03,
+    "near_threshold_band": 0.5,
+    "eps_near_factor": 0.5,
+    "max_points_per_packet": 8,
+    "background_max_points": 8,
+    "max_frame_bytes": 50,
+    "header_bytes": 6,
+    "crc_bytes": 2,
+    "retry_cap": 3,
+    "freshness_tau_s": 7200.0,
+    "freshness_floor": 0.5,
+    "zone_weight": 2.0,
+    "rdo_threshold_weight": 1.0,
+    "status_yields": false,
+    "pre_event_s": 600,
+    "buffer_capacity": 1440,
+    "bin_min_s": 300,
+    "background_span_s": 3600,
+    "e_max": 8,
+    "pressure_threshold": 0.9,
+    "window_gap_mean_s": 7200.0,
+    "window_dur_s": [
+      2.0,
+      10.0
+    ],
+    "budgets": [
+      40,
+      60,
+      100,
+      150,
+      300
+    ],
+    "packet_loss": 0.05,
+    "ack_loss": 0.2,
+    "long_outage_s": 259200,
+    "n_seeds": 200,
+    "routine_every_n_contacts": 4,
+    "outage_prob": 0.03,
+    "outage_min_s": 21600,
+    "plan_limit_bytes": 500,
+    "noise_std_m": 0.02,
+    "sod_delta_m": 0.1,
+    "baseline_points_per_frame": 4
+  }
+}

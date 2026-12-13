@@ -1,0 +1,7 @@
+test,budget_B,unit,n,crossing_minus_mse,ci95_lo,ci95_hi
+isolated_fine_bytes,50,s,200,-13.47778,-16.56881,-10.56437
+isolated_fine_bytes,100,s,200,-1.07586,-2.30562,0.03892
+isolated_fine_bytes,150,s,200,-1.31371,-2.27305,-0.39406
+end_to_end_capacity,60,s,200,-0.46034,-1.29664,0.35626
+end_to_end_capacity,100,s,200,-0.01145,-0.66432,0.65216
+end_to_end_capacity,150,s,200,0.0332,-0.24535,0.29584

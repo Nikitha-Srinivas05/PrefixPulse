@@ -1,0 +1,141 @@
+{
+ "base": {
+  "mean_capacity_B": 100,
+  "config_overrides": {},
+  "scenario_overrides": {}
+ },
+ "capacity_40": {
+  "mean_capacity_B": 40,
+  "config_overrides": {},
+  "scenario_overrides": {}
+ },
+ "capacity_60": {
+  "mean_capacity_B": 60,
+  "config_overrides": {},
+  "scenario_overrides": {}
+ },
+ "capacity_150": {
+  "mean_capacity_B": 150,
+  "config_overrides": {},
+  "scenario_overrides": {}
+ },
+ "capacity_300": {
+  "mean_capacity_B": 300,
+  "config_overrides": {},
+  "scenario_overrides": {}
+ },
+ "duration_fixed_6s": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "window_dur_s": [
+    6.0,
+    6.0
+   ]
+  },
+  "scenario_overrides": {}
+ },
+ "duration_wide_1_11s": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "window_dur_s": [
+    1.0,
+    11.0
+   ]
+  },
+  "scenario_overrides": {}
+ },
+ "gap_30min": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "window_gap_mean_s": 1800.0
+  },
+  "scenario_overrides": {}
+ },
+ "gap_4h": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "window_gap_mean_s": 14400.0
+  },
+  "scenario_overrides": {}
+ },
+ "event_duration_x0.5": {
+  "mean_capacity_B": 100,
+  "config_overrides": {},
+  "scenario_overrides": {
+   "duration_scale": 0.5
+  }
+ },
+ "event_duration_x2": {
+  "mean_capacity_B": 100,
+  "config_overrides": {},
+  "scenario_overrides": {
+   "duration_scale": 2.0
+  }
+ },
+ "event_height_x0.8": {
+  "mean_capacity_B": 100,
+  "config_overrides": {},
+  "scenario_overrides": {
+   "height_scale": 0.8
+  }
+ },
+ "event_height_x1.3": {
+  "mean_capacity_B": 100,
+  "config_overrides": {},
+  "scenario_overrides": {
+   "height_scale": 1.3
+  }
+ },
+ "refinements_fewer": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "eps_mid": 0.2,
+   "eps_fine": 0.06
+  },
+  "scenario_overrides": {}
+ },
+ "refinements_more": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "eps_mid": 0.05,
+   "eps_fine": 0.015
+  },
+  "scenario_overrides": {}
+ },
+ "stable_channel": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "packet_loss": 0.0,
+   "ack_loss": 0.0,
+   "outage_prob": 0.0
+  },
+  "scenario_overrides": {}
+ },
+ "unstable_channel": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "packet_loss": 0.2,
+   "ack_loss": 0.5,
+   "outage_prob": 0.1
+  },
+  "scenario_overrides": {}
+ },
+ "recovery_1_6h": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "outage_min_s": 3600,
+   "long_outage_s": 21600,
+   "outage_prob": 0.15
+  },
+  "scenario_overrides": {}
+ },
+ "recovery_1_3d": {
+  "mean_capacity_B": 100,
+  "config_overrides": {
+   "outage_min_s": 86400,
+   "long_outage_s": 259200,
+   "outage_prob": 0.15
+  },
+  "scenario_overrides": {}
+ }
+}

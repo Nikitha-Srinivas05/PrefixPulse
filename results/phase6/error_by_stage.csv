@@ -1,0 +1,7 @@
+scheduler,stage,events,mean_rmse_m,median_rmse_m
+ours_fixed,COARSE,731,0.0385,0.0328
+ours_fixed,PARTIAL_FINE,731,0.0192,0.0189
+ours_fixed,COMPLETE,731,0.0138,0.0113
+ours_adaptive,COARSE,734,0.0384,0.0328
+ours_adaptive,PARTIAL_FINE,734,0.018,0.0178
+ours_adaptive,COMPLETE,734,0.0126,0.011

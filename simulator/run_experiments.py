@@ -22,12 +22,15 @@ import protocol
 STRATEGIES = BASELINES + [OurStrategy, AdaptiveStrategy]
 
 
-def simulate(cls, readings, windows, cfg=DEFAULT, on_contact=None):
+def simulate(cls, readings, windows, cfg=DEFAULT, on_contact=None, tap=None):
     """One strategy over one scenario. The node is never told the window capacity."""
+    """tap(kind, t_s, **data), if given, only observes; it never changes the run."""
     node, server, account, i = cls(cfg), Server(cfg), Account(), 0
     for w in windows:
         while i < len(readings) and readings[i].t_s <= w.start_s:
             node.on_reading(readings[i])
+            if tap:
+                tap("reading", readings[i].t_s, node=node, server=server, reading=readings[i])
             i += 1
         frames = node.plan_contact(cfg.plan_limit_bytes, w.start_s)
         sent, arrived, used = transmit(frames, w, cfg)
@@ -43,6 +46,9 @@ def simulate(cls, readings, windows, cfg=DEFAULT, on_contact=None):
                 node.on_ack(ack)
                 acked = protocol.decode_ack(ack)[2]
         account.contact(frames, sent, arrived, used, set(acked), w.start_s, deferred)
+        if tap:
+            tap("contact", w.start_s, node=node, server=server, window=w, frames=frames,
+                sent=sent, arrived=arrived, deferred=deferred, ack=ack, acked=list(acked))
         if on_contact:
             on_contact(node, server, w.start_s)
     return node, server, account

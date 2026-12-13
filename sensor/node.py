@@ -12,7 +12,7 @@ from sensor.resume import ResumeState
 from sensor.retention import ALERT_ONLY, RetentionManager
 from sensor.scheduler import fairness_due, plan_contact_fixed, plan_contact_greedy
 
-PRE_EVENT_S = 600      # history kept from before a watch opened
+PRE_EVENT_S = DEFAULT.pre_event_s
 
 
 @dataclass
@@ -64,8 +64,18 @@ class OurStrategy:
         self.retention.enforce(self)
 
     def _cap_events(self):
+        """Delivered events go first, then lowest severity, then oldest. The open watch/event is
+        never the victim; an unconfirmed watch may use one extra slot rather than push out
+        undelivered evidence of higher severity."""
+        current = self.detector.current
         while len(self.events) > self.cfg.e_max:
-            victim = min(self.events.values(), key=lambda v: (v[0].severity, v[0].start_t_s))
+            others = [v for v in self.events.values() if v[0] is not current]
+            done = [v for v in others if self.retention._delivered(self, *v)]
+            victim = min(done or others, key=lambda v: (v[0].severity, v[0].start_t_s))
+            if (not done and current is not None and current.status == EventStatus.EARLY
+                    and victim[0].severity > current.severity
+                    and len(self.events) == self.cfg.e_max + 1):
+                break
             del self.events[victim[0].id]
             self.retained.pop(victim[0].id, None)
             self.dropped.append((victim[0].id, victim[0].start_t_s, "event cap"))
@@ -148,11 +158,15 @@ class OurStrategy:
                 alert_spec.final = True       # everything else is ACKed: say so on the alert
 
         alerts += spent
+        status = []
         if not alerts and self.recent:
             last = self.recent[-1]
-            alerts = [Spec(PacketType.STATUS, 0, 0,
+            status = [Spec(PacketType.STATUS, 0, 0,
                            protocol.encode_status(last.level_m, now_s - last.t_s),
                            ("status", 0, None, self.resume.register(0, 0, last.t_s)))]
+            # a heartbeat is routine data: it must not push L1 or refinements out of a window
+            if not (cfg.status_yields and any(layers)):
+                alerts, status = status, []
 
         background = []
         quiet = [r for r in self.recent if r.t_s > self.resume.background_t_s
@@ -163,7 +177,7 @@ class OurStrategy:
             background = [Spec(PacketType.BACKGROUND, 0, 0, payload,
                                ("background", 0, quiet[-1].t_s,
                                 self.resume.register(0, 1, quiet[-1].t_s)))]
-        return alerts, layers[0] + notices, layers[1] + layers[2], background
+        return alerts, layers[0] + notices, layers[1] + layers[2], background + status
 
     def _order(self, budget_bytes, specs, due):
         return plan_contact_fixed(budget_bytes, *specs, due, self.cfg)

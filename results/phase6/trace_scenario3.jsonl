@@ -1,0 +1,512 @@
+{"n": 0, "t_s": 0, "type": "sensor_reading", "level_m": 2.0}
+{"n": 1, "t_s": 60, "type": "sensor_reading", "level_m": 2.02}
+{"n": 2, "t_s": 120, "type": "sensor_reading", "level_m": 2.04}
+{"n": 3, "t_s": 180, "type": "sensor_reading", "level_m": 2.0}
+{"n": 4, "t_s": 240, "type": "sensor_reading", "level_m": 2.02}
+{"n": 5, "t_s": 300, "type": "sensor_reading", "level_m": 2.04}
+{"n": 6, "t_s": 360, "type": "sensor_reading", "level_m": 2.0}
+{"n": 7, "t_s": 420, "type": "sensor_reading", "level_m": 2.02}
+{"n": 8, "t_s": 480, "type": "sensor_reading", "level_m": 2.04}
+{"n": 9, "t_s": 540, "type": "sensor_reading", "level_m": 2.0}
+{"n": 10, "t_s": 600, "type": "sensor_reading", "level_m": 2.02}
+{"n": 11, "t_s": 660, "type": "sensor_reading", "level_m": 2.04}
+{"n": 12, "t_s": 720, "type": "sensor_reading", "level_m": 2.0}
+{"n": 13, "t_s": 780, "type": "sensor_reading", "level_m": 2.02}
+{"n": 14, "t_s": 840, "type": "sensor_reading", "level_m": 2.04}
+{"n": 15, "t_s": 900, "type": "sensor_reading", "level_m": 2.0}
+{"n": 16, "t_s": 960, "type": "sensor_reading", "level_m": 2.02}
+{"n": 17, "t_s": 1020, "type": "sensor_reading", "level_m": 2.04}
+{"n": 18, "t_s": 1080, "type": "sensor_reading", "level_m": 2.0}
+{"n": 19, "t_s": 1140, "type": "sensor_reading", "level_m": 2.02}
+{"n": 20, "t_s": 1200, "type": "sensor_reading", "level_m": 2.04}
+{"n": 21, "t_s": 1260, "type": "sensor_reading", "level_m": 2.0}
+{"n": 22, "t_s": 1320, "type": "sensor_reading", "level_m": 2.02}
+{"n": 23, "t_s": 1380, "type": "sensor_reading", "level_m": 2.04}
+{"n": 24, "t_s": 1440, "type": "sensor_reading", "level_m": 2.0}
+{"n": 25, "t_s": 1500, "type": "sensor_reading", "level_m": 2.02}
+{"n": 26, "t_s": 1560, "type": "sensor_reading", "level_m": 2.04}
+{"n": 27, "t_s": 1620, "type": "sensor_reading", "level_m": 2.0}
+{"n": 28, "t_s": 1680, "type": "sensor_reading", "level_m": 2.02}
+{"n": 29, "t_s": 1740, "type": "sensor_reading", "level_m": 2.04}
+{"n": 30, "t_s": 1800, "type": "sensor_reading", "level_m": 2.115}
+{"n": 31, "t_s": 1860, "type": "sensor_reading", "level_m": 2.25}
+{"n": 32, "t_s": 1920, "type": "sensor_reading", "level_m": 2.495}
+{"n": 33, "t_s": 1980, "type": "sensor_reading", "level_m": 2.48}
+{"n": 34, "t_s": 2040, "type": "sensor_reading", "level_m": 2.575}
+{"n": 35, "t_s": 2100, "type": "sensor_reading", "level_m": 2.63}
+{"n": 36, "t_s": 2160, "type": "sensor_reading", "level_m": 2.805}
+{"n": 37, "t_s": 2220, "type": "sensor_reading", "level_m": 2.97}
+{"n": 38, "t_s": 2280, "type": "sensor_reading", "level_m": 3.035}
+{"n": 39, "t_s": 2280, "type": "event_detected", "event": 1, "stage": "EARLY_WATCH"}
+{"n": 40, "t_s": 2280, "type": "event_state", "event": 1, "status": "EARLY", "severity": 0.3}
+{"n": 41, "t_s": 2340, "type": "sensor_reading", "level_m": 3.17}
+{"n": 42, "t_s": 2400, "type": "sensor_reading", "level_m": 3.415}
+{"n": 43, "t_s": 2400, "type": "event_detected", "event": 1, "stage": "CONFIRMED"}
+{"n": 44, "t_s": 2400, "type": "event_state", "event": 1, "status": "CONFIRMED", "severity": 0.6}
+{"n": 45, "t_s": 2400, "type": "alert_created", "event": 1}
+{"n": 46, "t_s": 2400, "type": "queue_update", "frames": 5, "bytes": 135}
+{"n": 47, "t_s": 2400, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 24, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 28, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 28, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 32}]}
+{"n": 48, "t_s": 2400, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 49, "t_s": 2400, "type": "packet_transmission", "outcome": "lost", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 24, "layer": 1}
+{"n": 50, "t_s": 2400, "type": "channel_interruption", "window": 0, "not_sent": 3}
+{"n": 51, "t_s": 2400, "type": "ack_received", "seqs": [0], "bytes": 5}
+{"n": 52, "t_s": 2400, "type": "gateway_reconstruction", "event": 1, "stage": "ALERT_ONLY", "points": [], "missing": ["coarse", "refinements_pending"]}
+{"n": 53, "t_s": 2460, "type": "sensor_reading", "level_m": 3.4}
+{"n": 54, "t_s": 2460, "type": "event_state", "event": 1, "status": "ACTIVE", "severity": 0.6}
+{"n": 55, "t_s": 2520, "type": "sensor_reading", "level_m": 3.495}
+{"n": 56, "t_s": 2580, "type": "sensor_reading", "level_m": 3.55}
+{"n": 57, "t_s": 2640, "type": "sensor_reading", "level_m": 3.725}
+{"n": 58, "t_s": 2700, "type": "sensor_reading", "level_m": 3.89}
+{"n": 59, "t_s": 2760, "type": "sensor_reading", "level_m": 3.955}
+{"n": 60, "t_s": 2820, "type": "sensor_reading", "level_m": 4.09}
+{"n": 61, "t_s": 2880, "type": "sensor_reading", "level_m": 4.335}
+{"n": 62, "t_s": 2940, "type": "sensor_reading", "level_m": 4.32}
+{"n": 63, "t_s": 3000, "type": "sensor_reading", "level_m": 4.3}
+{"n": 64, "t_s": 3000, "type": "alert_created", "event": 1}
+{"n": 65, "t_s": 3000, "type": "queue_update", "frames": 5, "bytes": 179}
+{"n": 66, "t_s": 3000, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 32, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 40, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 44}]}
+{"n": 67, "t_s": 3000, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 68, "t_s": 3000, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 32, "layer": 1}
+{"n": 69, "t_s": 3000, "type": "channel_interruption", "window": 1, "not_sent": 3}
+{"n": 70, "t_s": 3000, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 71, "t_s": 3000, "type": "gateway_reconstruction", "event": 1, "stage": "COARSE", "points": [[1680, 2.02], [2100, 2.63], [2400, 3.41], [2880, 4.34], [3000, 4.3]], "missing": ["refinements_pending"]}
+{"n": 72, "t_s": 3060, "type": "sensor_reading", "level_m": 4.32}
+{"n": 73, "t_s": 3120, "type": "sensor_reading", "level_m": 4.45}
+{"n": 74, "t_s": 3180, "type": "sensor_reading", "level_m": 4.32}
+{"n": 75, "t_s": 3240, "type": "sensor_reading", "level_m": 4.3}
+{"n": 76, "t_s": 3300, "type": "sensor_reading", "level_m": 4.24}
+{"n": 77, "t_s": 3360, "type": "sensor_reading", "level_m": 4.3}
+{"n": 78, "t_s": 3420, "type": "sensor_reading", "level_m": 4.35}
+{"n": 79, "t_s": 3480, "type": "sensor_reading", "level_m": 4.3}
+{"n": 80, "t_s": 3540, "type": "sensor_reading", "level_m": 4.32}
+{"n": 81, "t_s": 3600, "type": "sensor_reading", "level_m": 4.45}
+{"n": 82, "t_s": 3600, "type": "alert_created", "event": 1}
+{"n": 83, "t_s": 3600, "type": "queue_update", "frames": 7, "bytes": 211}
+{"n": 84, "t_s": 3600, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 20, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 16, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 24, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 5, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 6, "bytes": 40}]}
+{"n": 85, "t_s": 3600, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 86, "t_s": 3600, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 20, "layer": 1}
+{"n": 87, "t_s": 3600, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 2, "bytes": 16, "layer": 2}
+{"n": 88, "t_s": 3600, "type": "channel_interruption", "window": 2, "not_sent": 4}
+{"n": 89, "t_s": 3600, "type": "ack_received", "seqs": [0, 1, 2], "bytes": 5}
+{"n": 90, "t_s": 3600, "type": "gateway_reconstruction", "event": 1, "stage": "PARTIAL_FINE", "points": [[1680, 2.02], [2100, 2.63], [2400, 3.41], [2880, 4.34], [3000, 4.3], [3120, 4.45], [3300, 4.24], [3600, 4.45]], "missing": ["refinements_pending"]}
+{"n": 91, "t_s": 3660, "type": "sensor_reading", "level_m": 4.32}
+{"n": 92, "t_s": 3720, "type": "sensor_reading", "level_m": 4.3}
+{"n": 93, "t_s": 3780, "type": "sensor_reading", "level_m": 4.24}
+{"n": 94, "t_s": 3840, "type": "sensor_reading", "level_m": 4.3}
+{"n": 95, "t_s": 3900, "type": "sensor_reading", "level_m": 4.185}
+{"n": 96, "t_s": 3960, "type": "sensor_reading", "level_m": 4.07}
+{"n": 97, "t_s": 4020, "type": "sensor_reading", "level_m": 3.955}
+{"n": 98, "t_s": 4080, "type": "sensor_reading", "level_m": 3.84}
+{"n": 99, "t_s": 4140, "type": "sensor_reading", "level_m": 3.725}
+{"n": 100, "t_s": 4200, "type": "sensor_reading", "level_m": 3.61}
+{"n": 101, "t_s": 4200, "type": "alert_created", "event": 1}
+{"n": 102, "t_s": 4200, "type": "queue_update", "frames": 6, "bytes": 203}
+{"n": 103, "t_s": 4200, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 24, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 32, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 5, "bytes": 40}]}
+{"n": 104, "t_s": 4200, "type": "packet_transmission", "outcome": "lost", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 105, "t_s": 4200, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 24, "layer": 1}
+{"n": 106, "t_s": 4200, "type": "channel_interruption", "window": 3, "not_sent": 4}
+{"n": 107, "t_s": 4200, "type": "ack_lost", "bytes": 5}
+{"n": 108, "t_s": 4200, "type": "gateway_reconstruction", "event": 1, "stage": "PARTIAL_FINE", "points": [[1680, 2.02], [2100, 2.63], [2400, 3.41], [2520, 3.5], [2880, 4.34], [3000, 4.3], [3120, 4.45], [3300, 4.24], [3600, 4.45], [3840, 4.3], [4200, 3.61]], "missing": ["refinements_pending"]}
+{"n": 109, "t_s": 4260, "type": "sensor_reading", "level_m": 3.495}
+{"n": 110, "t_s": 4320, "type": "sensor_reading", "level_m": 3.38}
+{"n": 111, "t_s": 4380, "type": "sensor_reading", "level_m": 3.265}
+{"n": 112, "t_s": 4440, "type": "sensor_reading", "level_m": 3.15}
+{"n": 113, "t_s": 4500, "type": "sensor_reading", "level_m": 3.035}
+{"n": 114, "t_s": 4560, "type": "sensor_reading", "level_m": 2.92}
+{"n": 115, "t_s": 4620, "type": "sensor_reading", "level_m": 2.805}
+{"n": 116, "t_s": 4680, "type": "sensor_reading", "level_m": 2.69}
+{"n": 117, "t_s": 4740, "type": "sensor_reading", "level_m": 2.575}
+{"n": 118, "t_s": 4800, "type": "sensor_reading", "level_m": 2.46}
+{"n": 119, "t_s": 4800, "type": "alert_created", "event": 1}
+{"n": 120, "t_s": 4800, "type": "queue_update", "frames": 6, "bytes": 207}
+{"n": 121, "t_s": 4800, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 28, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 32, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 5, "bytes": 40}]}
+{"n": 122, "t_s": 4800, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 123, "t_s": 4800, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 28, "layer": 1}
+{"n": 124, "t_s": 4800, "type": "channel_interruption", "window": 4, "not_sent": 4}
+{"n": 125, "t_s": 4800, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 126, "t_s": 4800, "type": "gateway_reconstruction", "event": 1, "stage": "PARTIAL_FINE", "points": [[1680, 2.02], [2100, 2.63], [2400, 3.41], [2520, 3.5], [2880, 4.34], [3000, 4.3], [3120, 4.45], [3300, 4.24], [3600, 4.45], [3840, 4.3], [4200, 3.61], [4260, 3.5], [4800, 2.46]], "missing": ["refinements_pending"]}
+{"n": 127, "t_s": 4860, "type": "sensor_reading", "level_m": 2.345}
+{"n": 128, "t_s": 4920, "type": "sensor_reading", "level_m": 2.23}
+{"n": 129, "t_s": 4980, "type": "sensor_reading", "level_m": 2.115}
+{"n": 130, "t_s": 5040, "type": "sensor_reading", "level_m": 2.0}
+{"n": 131, "t_s": 5100, "type": "sensor_reading", "level_m": 2.0}
+{"n": 132, "t_s": 5160, "type": "sensor_reading", "level_m": 2.02}
+{"n": 133, "t_s": 5220, "type": "sensor_reading", "level_m": 2.04}
+{"n": 134, "t_s": 5280, "type": "sensor_reading", "level_m": 2.0}
+{"n": 135, "t_s": 5340, "type": "sensor_reading", "level_m": 2.02}
+{"n": 136, "t_s": 5400, "type": "sensor_reading", "level_m": 2.04}
+{"n": 137, "t_s": 5400, "type": "alert_created", "event": 1}
+{"n": 138, "t_s": 5400, "type": "queue_update", "frames": 6, "bytes": 203}
+{"n": 139, "t_s": 5400, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 24, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 32, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 5, "bytes": 40}]}
+{"n": 140, "t_s": 5400, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 141, "t_s": 5400, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 24, "layer": 1}
+{"n": 142, "t_s": 5400, "type": "channel_interruption", "window": 5, "not_sent": 4}
+{"n": 143, "t_s": 5400, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 144, "t_s": 5400, "type": "gateway_reconstruction", "event": 1, "stage": "PARTIAL_FINE", "points": [[1680, 2.02], [2100, 2.63], [2400, 3.41], [2520, 3.5], [2880, 4.34], [3000, 4.3], [3120, 4.45], [3300, 4.24], [3600, 4.45], [3840, 4.3], [4200, 3.61], [4260, 3.5], [4740, 2.58], [4800, 2.46], [5040, 2.0], [5400, 2.04]], "missing": ["refinements_pending"]}
+{"n": 145, "t_s": 5460, "type": "sensor_reading", "level_m": 2.0}
+{"n": 146, "t_s": 5520, "type": "sensor_reading", "level_m": 2.02}
+{"n": 147, "t_s": 5520, "type": "event_state", "event": 1, "status": "CLOSED", "severity": 1.0}
+{"n": 148, "t_s": 5580, "type": "sensor_reading", "level_m": 2.04}
+{"n": 149, "t_s": 5640, "type": "sensor_reading", "level_m": 2.0}
+{"n": 150, "t_s": 5700, "type": "sensor_reading", "level_m": 2.02}
+{"n": 151, "t_s": 5760, "type": "sensor_reading", "level_m": 2.04}
+{"n": 152, "t_s": 5820, "type": "sensor_reading", "level_m": 2.0}
+{"n": 153, "t_s": 5880, "type": "sensor_reading", "level_m": 2.02}
+{"n": 154, "t_s": 5940, "type": "sensor_reading", "level_m": 2.04}
+{"n": 155, "t_s": 6000, "type": "sensor_reading", "level_m": 2.0}
+{"n": 156, "t_s": 6000, "type": "alert_created", "event": 1}
+{"n": 157, "t_s": 6000, "type": "queue_update", "frames": 6, "bytes": 211}
+{"n": 158, "t_s": 6000, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 16, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 5, "bytes": 44}]}
+{"n": 159, "t_s": 6000, "type": "packet_transmission", "outcome": "lost", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 160, "t_s": 6000, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 16, "layer": 1}
+{"n": 161, "t_s": 6000, "type": "channel_interruption", "window": 6, "not_sent": 4}
+{"n": 162, "t_s": 6000, "type": "ack_lost", "bytes": 5}
+{"n": 163, "t_s": 6000, "type": "gateway_reconstruction", "event": 1, "stage": "PARTIAL_FINE", "points": [[1680, 2.02], [2100, 2.63], [2400, 3.41], [2520, 3.5], [2880, 4.34], [3000, 4.3], [3120, 4.45], [3300, 4.24], [3600, 4.45], [3840, 4.3], [4200, 3.61], [4260, 3.5], [4740, 2.58], [4800, 2.46], [5040, 2.0], [5400, 2.04], [5520, 2.02]], "missing": ["refinements_pending"]}
+{"n": 164, "t_s": 6060, "type": "sensor_reading", "level_m": 2.02}
+{"n": 165, "t_s": 6120, "type": "sensor_reading", "level_m": 2.04}
+{"n": 166, "t_s": 6180, "type": "sensor_reading", "level_m": 2.0}
+{"n": 167, "t_s": 6240, "type": "sensor_reading", "level_m": 2.02}
+{"n": 168, "t_s": 6300, "type": "sensor_reading", "level_m": 2.04}
+{"n": 169, "t_s": 6360, "type": "sensor_reading", "level_m": 2.0}
+{"n": 170, "t_s": 6420, "type": "sensor_reading", "level_m": 2.02}
+{"n": 171, "t_s": 6480, "type": "sensor_reading", "level_m": 2.04}
+{"n": 172, "t_s": 6540, "type": "sensor_reading", "level_m": 2.0}
+{"n": 173, "t_s": 6600, "type": "sensor_reading", "level_m": 2.02}
+{"n": 174, "t_s": 6600, "type": "alert_created", "event": 1}
+{"n": 175, "t_s": 6600, "type": "queue_update", "frames": 6, "bytes": 203}
+{"n": 176, "t_s": 6600, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 16, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 5, "bytes": 36}]}
+{"n": 177, "t_s": 6600, "type": "packet_transmission", "outcome": "lost", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 178, "t_s": 6600, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 16, "layer": 1}
+{"n": 179, "t_s": 6600, "type": "channel_interruption", "window": 7, "not_sent": 4}
+{"n": 180, "t_s": 6600, "type": "ack_received", "seqs": [1], "bytes": 5}
+{"n": 181, "t_s": 6660, "type": "sensor_reading", "level_m": 2.04}
+{"n": 182, "t_s": 6720, "type": "sensor_reading", "level_m": 2.0}
+{"n": 183, "t_s": 6780, "type": "sensor_reading", "level_m": 2.02}
+{"n": 184, "t_s": 6840, "type": "sensor_reading", "level_m": 2.04}
+{"n": 185, "t_s": 6900, "type": "sensor_reading", "level_m": 2.0}
+{"n": 186, "t_s": 6960, "type": "sensor_reading", "level_m": 2.02}
+{"n": 187, "t_s": 7020, "type": "sensor_reading", "level_m": 2.04}
+{"n": 188, "t_s": 7080, "type": "sensor_reading", "level_m": 2.0}
+{"n": 189, "t_s": 7140, "type": "sensor_reading", "level_m": 2.02}
+{"n": 190, "t_s": 7200, "type": "sensor_reading", "level_m": 2.04}
+{"n": 191, "t_s": 7200, "type": "alert_created", "event": 1}
+{"n": 192, "t_s": 7200, "type": "queue_update", "frames": 5, "bytes": 187}
+{"n": 193, "t_s": 7200, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 36}]}
+{"n": 194, "t_s": 7200, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 195, "t_s": 7200, "type": "channel_interruption", "window": 8, "not_sent": 4}
+{"n": 196, "t_s": 7200, "type": "ack_lost", "bytes": 5}
+{"n": 197, "t_s": 7260, "type": "sensor_reading", "level_m": 2.0}
+{"n": 198, "t_s": 7320, "type": "sensor_reading", "level_m": 2.02}
+{"n": 199, "t_s": 7380, "type": "sensor_reading", "level_m": 2.04}
+{"n": 200, "t_s": 7440, "type": "sensor_reading", "level_m": 2.0}
+{"n": 201, "t_s": 7500, "type": "sensor_reading", "level_m": 2.02}
+{"n": 202, "t_s": 7560, "type": "sensor_reading", "level_m": 2.04}
+{"n": 203, "t_s": 7620, "type": "sensor_reading", "level_m": 2.0}
+{"n": 204, "t_s": 7680, "type": "sensor_reading", "level_m": 2.02}
+{"n": 205, "t_s": 7740, "type": "sensor_reading", "level_m": 2.04}
+{"n": 206, "t_s": 7800, "type": "sensor_reading", "level_m": 2.0}
+{"n": 207, "t_s": 7800, "type": "alert_created", "event": 1}
+{"n": 208, "t_s": 7800, "type": "queue_update", "frames": 5, "bytes": 179}
+{"n": 209, "t_s": 7800, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 28}]}
+{"n": 210, "t_s": 7800, "type": "packet_transmission", "outcome": "lost", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 211, "t_s": 7800, "type": "channel_interruption", "window": 9, "not_sent": 4}
+{"n": 212, "t_s": 7860, "type": "sensor_reading", "level_m": 2.02}
+{"n": 213, "t_s": 7920, "type": "sensor_reading", "level_m": 2.04}
+{"n": 214, "t_s": 7980, "type": "sensor_reading", "level_m": 2.0}
+{"n": 215, "t_s": 8040, "type": "sensor_reading", "level_m": 2.02}
+{"n": 216, "t_s": 8100, "type": "sensor_reading", "level_m": 2.04}
+{"n": 217, "t_s": 8160, "type": "sensor_reading", "level_m": 2.0}
+{"n": 218, "t_s": 8220, "type": "sensor_reading", "level_m": 2.02}
+{"n": 219, "t_s": 8280, "type": "sensor_reading", "level_m": 2.04}
+{"n": 220, "t_s": 8340, "type": "sensor_reading", "level_m": 2.0}
+{"n": 221, "t_s": 8400, "type": "sensor_reading", "level_m": 2.02}
+{"n": 222, "t_s": 8400, "type": "alert_created", "event": 1}
+{"n": 223, "t_s": 8400, "type": "queue_update", "frames": 5, "bytes": 175}
+{"n": 224, "t_s": 8400, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 24}]}
+{"n": 225, "t_s": 8400, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 226, "t_s": 8400, "type": "channel_interruption", "window": 10, "not_sent": 4}
+{"n": 227, "t_s": 8400, "type": "ack_lost", "bytes": 5}
+{"n": 228, "t_s": 8460, "type": "sensor_reading", "level_m": 2.04}
+{"n": 229, "t_s": 8520, "type": "sensor_reading", "level_m": 2.0}
+{"n": 230, "t_s": 8580, "type": "sensor_reading", "level_m": 2.02}
+{"n": 231, "t_s": 8640, "type": "sensor_reading", "level_m": 2.04}
+{"n": 232, "t_s": 8700, "type": "sensor_reading", "level_m": 2.0}
+{"n": 233, "t_s": 8760, "type": "sensor_reading", "level_m": 2.02}
+{"n": 234, "t_s": 8820, "type": "sensor_reading", "level_m": 2.04}
+{"n": 235, "t_s": 8880, "type": "sensor_reading", "level_m": 2.0}
+{"n": 236, "t_s": 8940, "type": "sensor_reading", "level_m": 2.02}
+{"n": 237, "t_s": 9000, "type": "sensor_reading", "level_m": 2.04}
+{"n": 238, "t_s": 9000, "type": "alert_created", "event": 1}
+{"n": 239, "t_s": 9000, "type": "queue_update", "frames": 5, "bytes": 171}
+{"n": 240, "t_s": 9000, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 20}]}
+{"n": 241, "t_s": 9000, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 242, "t_s": 9000, "type": "channel_interruption", "window": 11, "not_sent": 4}
+{"n": 243, "t_s": 9000, "type": "ack_lost", "bytes": 5}
+{"n": 244, "t_s": 9060, "type": "sensor_reading", "level_m": 2.0}
+{"n": 245, "t_s": 9120, "type": "sensor_reading", "level_m": 2.02}
+{"n": 246, "t_s": 9180, "type": "sensor_reading", "level_m": 2.04}
+{"n": 247, "t_s": 9240, "type": "sensor_reading", "level_m": 2.0}
+{"n": 248, "t_s": 9300, "type": "sensor_reading", "level_m": 2.02}
+{"n": 249, "t_s": 9360, "type": "sensor_reading", "level_m": 2.04}
+{"n": 250, "t_s": 9420, "type": "sensor_reading", "level_m": 2.0}
+{"n": 251, "t_s": 9480, "type": "sensor_reading", "level_m": 2.02}
+{"n": 252, "t_s": 9540, "type": "sensor_reading", "level_m": 2.04}
+{"n": 253, "t_s": 9600, "type": "sensor_reading", "level_m": 2.0}
+{"n": 254, "t_s": 9600, "type": "alert_created", "event": 1}
+{"n": 255, "t_s": 9600, "type": "queue_update", "frames": 5, "bytes": 171}
+{"n": 256, "t_s": 9600, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 20}]}
+{"n": 257, "t_s": 9600, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 258, "t_s": 9600, "type": "channel_interruption", "window": 12, "not_sent": 4}
+{"n": 259, "t_s": 9600, "type": "ack_lost", "bytes": 5}
+{"n": 260, "t_s": 9660, "type": "sensor_reading", "level_m": 2.02}
+{"n": 261, "t_s": 9720, "type": "sensor_reading", "level_m": 2.04}
+{"n": 262, "t_s": 9780, "type": "sensor_reading", "level_m": 2.0}
+{"n": 263, "t_s": 9840, "type": "sensor_reading", "level_m": 2.02}
+{"n": 264, "t_s": 9900, "type": "sensor_reading", "level_m": 2.04}
+{"n": 265, "t_s": 9960, "type": "sensor_reading", "level_m": 2.0}
+{"n": 266, "t_s": 10020, "type": "sensor_reading", "level_m": 2.02}
+{"n": 267, "t_s": 10080, "type": "sensor_reading", "level_m": 2.04}
+{"n": 268, "t_s": 10140, "type": "sensor_reading", "level_m": 2.0}
+{"n": 269, "t_s": 10200, "type": "sensor_reading", "level_m": 2.02}
+{"n": 270, "t_s": 10200, "type": "alert_created", "event": 1}
+{"n": 271, "t_s": 10200, "type": "queue_update", "frames": 5, "bytes": 171}
+{"n": 272, "t_s": 10200, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 20}]}
+{"n": 273, "t_s": 10200, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 274, "t_s": 10200, "type": "channel_interruption", "window": 13, "not_sent": 4}
+{"n": 275, "t_s": 10200, "type": "ack_lost", "bytes": 5}
+{"n": 276, "t_s": 10260, "type": "sensor_reading", "level_m": 2.04}
+{"n": 277, "t_s": 10320, "type": "sensor_reading", "level_m": 2.0}
+{"n": 278, "t_s": 10380, "type": "sensor_reading", "level_m": 2.02}
+{"n": 279, "t_s": 10440, "type": "sensor_reading", "level_m": 2.04}
+{"n": 280, "t_s": 10500, "type": "sensor_reading", "level_m": 2.0}
+{"n": 281, "t_s": 10560, "type": "sensor_reading", "level_m": 2.02}
+{"n": 282, "t_s": 10620, "type": "sensor_reading", "level_m": 2.04}
+{"n": 283, "t_s": 10680, "type": "sensor_reading", "level_m": 2.0}
+{"n": 284, "t_s": 10740, "type": "sensor_reading", "level_m": 2.02}
+{"n": 285, "t_s": 10800, "type": "sensor_reading", "level_m": 2.04}
+{"n": 286, "t_s": 10800, "type": "alert_created", "event": 1}
+{"n": 287, "t_s": 10800, "type": "queue_update", "frames": 5, "bytes": 171}
+{"n": 288, "t_s": 10800, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 20}]}
+{"n": 289, "t_s": 10800, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 290, "t_s": 10800, "type": "channel_interruption", "window": 14, "not_sent": 4}
+{"n": 291, "t_s": 10800, "type": "ack_received", "seqs": [0], "bytes": 5}
+{"n": 292, "t_s": 10860, "type": "sensor_reading", "level_m": 2.0}
+{"n": 293, "t_s": 10920, "type": "sensor_reading", "level_m": 2.02}
+{"n": 294, "t_s": 10980, "type": "sensor_reading", "level_m": 2.04}
+{"n": 295, "t_s": 11040, "type": "sensor_reading", "level_m": 2.0}
+{"n": 296, "t_s": 11100, "type": "sensor_reading", "level_m": 2.02}
+{"n": 297, "t_s": 11160, "type": "sensor_reading", "level_m": 2.04}
+{"n": 298, "t_s": 11220, "type": "sensor_reading", "level_m": 2.0}
+{"n": 299, "t_s": 11280, "type": "sensor_reading", "level_m": 2.02}
+{"n": 300, "t_s": 11340, "type": "sensor_reading", "level_m": 2.04}
+{"n": 301, "t_s": 11400, "type": "sensor_reading", "level_m": 2.0}
+{"n": 302, "t_s": 11400, "type": "queue_update", "frames": 5, "bytes": 162}
+{"n": 303, "t_s": 11400, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 20}]}
+{"n": 304, "t_s": 11400, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 305, "t_s": 11400, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}
+{"n": 306, "t_s": 11400, "type": "channel_interruption", "window": 15, "not_sent": 3}
+{"n": 307, "t_s": 11400, "type": "ack_lost", "bytes": 5}
+{"n": 308, "t_s": 11400, "type": "gateway_reconstruction", "event": 1, "stage": "PARTIAL_FINE", "points": [[1680, 2.02], [1800, 2.12], [1920, 2.49], [2100, 2.63], [2220, 2.97], [2340, 3.17], [2400, 3.41], [2460, 3.4], [2520, 3.5], [2820, 4.09], [2880, 4.34], [3000, 4.3], [3060, 4.32], [3120, 4.45], [3300, 4.24], [3600, 4.45], [3840, 4.3], [4200, 3.61], [4260, 3.5], [4740, 2.58], [4800, 2.46], [5040, 2.0], [5400, 2.04], [5520, 2.02]], "missing": ["refinements_pending"]}
+{"n": 309, "t_s": 11460, "type": "sensor_reading", "level_m": 2.02}
+{"n": 310, "t_s": 11520, "type": "sensor_reading", "level_m": 2.04}
+{"n": 311, "t_s": 11580, "type": "sensor_reading", "level_m": 2.0}
+{"n": 312, "t_s": 11640, "type": "sensor_reading", "level_m": 2.02}
+{"n": 313, "t_s": 11700, "type": "sensor_reading", "level_m": 2.04}
+{"n": 314, "t_s": 11760, "type": "sensor_reading", "level_m": 2.0}
+{"n": 315, "t_s": 11820, "type": "sensor_reading", "level_m": 2.02}
+{"n": 316, "t_s": 11880, "type": "sensor_reading", "level_m": 2.04}
+{"n": 317, "t_s": 11940, "type": "sensor_reading", "level_m": 2.0}
+{"n": 318, "t_s": 12000, "type": "sensor_reading", "level_m": 2.02}
+{"n": 319, "t_s": 12000, "type": "queue_update", "frames": 5, "bytes": 162}
+{"n": 320, "t_s": 12000, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 4, "bytes": 20}]}
+{"n": 321, "t_s": 12000, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 322, "t_s": 12000, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 40, "layer": 2}
+{"n": 323, "t_s": 12000, "type": "channel_interruption", "window": 16, "not_sent": 3}
+{"n": 324, "t_s": 12000, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 325, "t_s": 12060, "type": "sensor_reading", "level_m": 2.04}
+{"n": 326, "t_s": 12120, "type": "sensor_reading", "level_m": 2.0}
+{"n": 327, "t_s": 12180, "type": "sensor_reading", "level_m": 2.02}
+{"n": 328, "t_s": 12240, "type": "sensor_reading", "level_m": 2.04}
+{"n": 329, "t_s": 12300, "type": "sensor_reading", "level_m": 2.0}
+{"n": 330, "t_s": 12360, "type": "sensor_reading", "level_m": 2.02}
+{"n": 331, "t_s": 12420, "type": "sensor_reading", "level_m": 2.04}
+{"n": 332, "t_s": 12480, "type": "sensor_reading", "level_m": 2.0}
+{"n": 333, "t_s": 12540, "type": "sensor_reading", "level_m": 2.02}
+{"n": 334, "t_s": 12600, "type": "sensor_reading", "level_m": 2.04}
+{"n": 335, "t_s": 12600, "type": "queue_update", "frames": 4, "bytes": 122}
+{"n": 336, "t_s": 12600, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 3, "bytes": 20}]}
+{"n": 337, "t_s": 12600, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 338, "t_s": 12600, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}
+{"n": 339, "t_s": 12600, "type": "channel_interruption", "window": 17, "not_sent": 2}
+{"n": 340, "t_s": 12600, "type": "ack_lost", "bytes": 5}
+{"n": 341, "t_s": 12600, "type": "gateway_reconstruction", "event": 1, "stage": "PARTIAL_FINE", "points": [[1680, 2.02], [1800, 2.12], [1920, 2.49], [2100, 2.63], [2220, 2.97], [2340, 3.17], [2400, 3.41], [2460, 3.4], [2520, 3.5], [2820, 4.09], [2880, 4.34], [3000, 4.3], [3060, 4.32], [3120, 4.45], [3300, 4.24], [3420, 4.35], [3480, 4.3], [3540, 4.32], [3600, 4.45], [3660, 4.32], [3780, 4.24], [3840, 4.3], [4200, 3.61], [4260, 3.5], [4740, 2.58], [4800, 2.46], [5040, 2.0], [5220, 2.04], [5280, 2.0], [5400, 2.04], [5460, 2.0], [5520, 2.02]], "missing": ["refinements_pending"]}
+{"n": 342, "t_s": 12660, "type": "sensor_reading", "level_m": 2.0}
+{"n": 343, "t_s": 12720, "type": "sensor_reading", "level_m": 2.02}
+{"n": 344, "t_s": 12780, "type": "sensor_reading", "level_m": 2.04}
+{"n": 345, "t_s": 12840, "type": "sensor_reading", "level_m": 2.0}
+{"n": 346, "t_s": 12900, "type": "sensor_reading", "level_m": 2.02}
+{"n": 347, "t_s": 12960, "type": "sensor_reading", "level_m": 2.04}
+{"n": 348, "t_s": 13020, "type": "sensor_reading", "level_m": 2.0}
+{"n": 349, "t_s": 13080, "type": "sensor_reading", "level_m": 2.02}
+{"n": 350, "t_s": 13140, "type": "sensor_reading", "level_m": 2.04}
+{"n": 351, "t_s": 13200, "type": "sensor_reading", "level_m": 2.0}
+{"n": 352, "t_s": 13200, "type": "queue_update", "frames": 4, "bytes": 122}
+{"n": 353, "t_s": 13200, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 3, "bytes": 20}]}
+{"n": 354, "t_s": 13200, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 355, "t_s": 13200, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}
+{"n": 356, "t_s": 13200, "type": "channel_interruption", "window": 18, "not_sent": 2}
+{"n": 357, "t_s": 13200, "type": "ack_lost", "bytes": 5}
+{"n": 358, "t_s": 13260, "type": "sensor_reading", "level_m": 2.02}
+{"n": 359, "t_s": 13320, "type": "sensor_reading", "level_m": 2.04}
+{"n": 360, "t_s": 13380, "type": "sensor_reading", "level_m": 2.0}
+{"n": 361, "t_s": 13440, "type": "sensor_reading", "level_m": 2.02}
+{"n": 362, "t_s": 13500, "type": "sensor_reading", "level_m": 2.04}
+{"n": 363, "t_s": 13560, "type": "sensor_reading", "level_m": 2.0}
+{"n": 364, "t_s": 13620, "type": "sensor_reading", "level_m": 2.02}
+{"n": 365, "t_s": 13680, "type": "sensor_reading", "level_m": 2.04}
+{"n": 366, "t_s": 13740, "type": "sensor_reading", "level_m": 2.0}
+{"n": 367, "t_s": 13800, "type": "sensor_reading", "level_m": 2.02}
+{"n": 368, "t_s": 13800, "type": "queue_update", "frames": 4, "bytes": 122}
+{"n": 369, "t_s": 13800, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 3, "bytes": 20}]}
+{"n": 370, "t_s": 13800, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 371, "t_s": 13800, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}
+{"n": 372, "t_s": 13800, "type": "channel_interruption", "window": 19, "not_sent": 2}
+{"n": 373, "t_s": 13800, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 374, "t_s": 13860, "type": "sensor_reading", "level_m": 2.04}
+{"n": 375, "t_s": 13920, "type": "sensor_reading", "level_m": 2.0}
+{"n": 376, "t_s": 13980, "type": "sensor_reading", "level_m": 2.02}
+{"n": 377, "t_s": 14040, "type": "sensor_reading", "level_m": 2.04}
+{"n": 378, "t_s": 14100, "type": "sensor_reading", "level_m": 2.0}
+{"n": 379, "t_s": 14160, "type": "sensor_reading", "level_m": 2.02}
+{"n": 380, "t_s": 14220, "type": "sensor_reading", "level_m": 2.04}
+{"n": 381, "t_s": 14280, "type": "sensor_reading", "level_m": 2.0}
+{"n": 382, "t_s": 14340, "type": "sensor_reading", "level_m": 2.02}
+{"n": 383, "t_s": 14400, "type": "sensor_reading", "level_m": 2.04}
+{"n": 384, "t_s": 14400, "type": "queue_update", "frames": 3, "bytes": 78}
+{"n": 385, "t_s": 14400, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 2, "bytes": 20}]}
+{"n": 386, "t_s": 14400, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 387, "t_s": 14400, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 44, "layer": 3}
+{"n": 388, "t_s": 14400, "type": "channel_interruption", "window": 20, "not_sent": 1}
+{"n": 389, "t_s": 14400, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 390, "t_s": 14400, "type": "gateway_reconstruction", "event": 1, "stage": "COMPLETE", "points": [[1680, 2.02], [1800, 2.12], [1860, 2.25], [1920, 2.49], [1980, 2.48], [2040, 2.58], [2100, 2.63], [2220, 2.97], [2280, 3.04], [2340, 3.17], [2400, 3.41], [2460, 3.4], [2520, 3.5], [2580, 3.55], [2700, 3.89], [2760, 3.95], [2820, 4.09], [2880, 4.34], [3000, 4.3], [3060, 4.32], [3120, 4.45], [3180, 4.32], [3300, 4.24], [3420, 4.35], [3480, 4.3], [3540, 4.32], [3600, 4.45], [3660, 4.32], [3780, 4.24], [3840, 4.3], [4200, 3.61], [4260, 3.5], [4740, 2.58], [4800, 2.46], [5040, 2.0], [5220, 2.04], [5280, 2.0], [5400, 2.04], [5460, 2.0], [5520, 2.02]], "missing": []}
+{"n": 391, "t_s": 14400, "type": "refinement_complete", "event": 1, "bound_m": 0.03}
+{"n": 392, "t_s": 14460, "type": "sensor_reading", "level_m": 2.0}
+{"n": 393, "t_s": 14520, "type": "sensor_reading", "level_m": 2.02}
+{"n": 394, "t_s": 14580, "type": "sensor_reading", "level_m": 2.04}
+{"n": 395, "t_s": 14640, "type": "sensor_reading", "level_m": 2.0}
+{"n": 396, "t_s": 14700, "type": "sensor_reading", "level_m": 2.02}
+{"n": 397, "t_s": 14760, "type": "sensor_reading", "level_m": 2.04}
+{"n": 398, "t_s": 14820, "type": "sensor_reading", "level_m": 2.0}
+{"n": 399, "t_s": 14880, "type": "sensor_reading", "level_m": 2.02}
+{"n": 400, "t_s": 14940, "type": "sensor_reading", "level_m": 2.04}
+{"n": 401, "t_s": 15000, "type": "sensor_reading", "level_m": 2.0}
+{"n": 402, "t_s": 15000, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 403, "t_s": 15000, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 404, "t_s": 15000, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 405, "t_s": 15000, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 406, "t_s": 15000, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 407, "t_s": 15060, "type": "sensor_reading", "level_m": 2.02}
+{"n": 408, "t_s": 15120, "type": "sensor_reading", "level_m": 2.04}
+{"n": 409, "t_s": 15180, "type": "sensor_reading", "level_m": 2.0}
+{"n": 410, "t_s": 15240, "type": "sensor_reading", "level_m": 2.02}
+{"n": 411, "t_s": 15300, "type": "sensor_reading", "level_m": 2.04}
+{"n": 412, "t_s": 15360, "type": "sensor_reading", "level_m": 2.0}
+{"n": 413, "t_s": 15420, "type": "sensor_reading", "level_m": 2.02}
+{"n": 414, "t_s": 15480, "type": "sensor_reading", "level_m": 2.04}
+{"n": 415, "t_s": 15540, "type": "sensor_reading", "level_m": 2.0}
+{"n": 416, "t_s": 15600, "type": "sensor_reading", "level_m": 2.02}
+{"n": 417, "t_s": 15600, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 418, "t_s": 15600, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 419, "t_s": 15600, "type": "packet_transmission", "outcome": "lost", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 420, "t_s": 15600, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 421, "t_s": 15600, "type": "ack_lost", "bytes": 5}
+{"n": 422, "t_s": 15660, "type": "sensor_reading", "level_m": 2.04}
+{"n": 423, "t_s": 15720, "type": "sensor_reading", "level_m": 2.0}
+{"n": 424, "t_s": 15780, "type": "sensor_reading", "level_m": 2.02}
+{"n": 425, "t_s": 15840, "type": "sensor_reading", "level_m": 2.04}
+{"n": 426, "t_s": 15900, "type": "sensor_reading", "level_m": 2.0}
+{"n": 427, "t_s": 15960, "type": "sensor_reading", "level_m": 2.02}
+{"n": 428, "t_s": 16020, "type": "sensor_reading", "level_m": 2.04}
+{"n": 429, "t_s": 16080, "type": "sensor_reading", "level_m": 2.0}
+{"n": 430, "t_s": 16140, "type": "sensor_reading", "level_m": 2.02}
+{"n": 431, "t_s": 16200, "type": "sensor_reading", "level_m": 2.04}
+{"n": 432, "t_s": 16200, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 433, "t_s": 16200, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 434, "t_s": 16200, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 435, "t_s": 16200, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 436, "t_s": 16200, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 437, "t_s": 16260, "type": "sensor_reading", "level_m": 2.0}
+{"n": 438, "t_s": 16320, "type": "sensor_reading", "level_m": 2.02}
+{"n": 439, "t_s": 16380, "type": "sensor_reading", "level_m": 2.04}
+{"n": 440, "t_s": 16440, "type": "sensor_reading", "level_m": 2.0}
+{"n": 441, "t_s": 16500, "type": "sensor_reading", "level_m": 2.02}
+{"n": 442, "t_s": 16560, "type": "sensor_reading", "level_m": 2.04}
+{"n": 443, "t_s": 16620, "type": "sensor_reading", "level_m": 2.0}
+{"n": 444, "t_s": 16680, "type": "sensor_reading", "level_m": 2.02}
+{"n": 445, "t_s": 16740, "type": "sensor_reading", "level_m": 2.04}
+{"n": 446, "t_s": 16800, "type": "sensor_reading", "level_m": 2.0}
+{"n": 447, "t_s": 16800, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 448, "t_s": 16800, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 449, "t_s": 16800, "type": "packet_transmission", "outcome": "lost", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 450, "t_s": 16800, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 451, "t_s": 16800, "type": "ack_received", "seqs": [1], "bytes": 5}
+{"n": 452, "t_s": 16860, "type": "sensor_reading", "level_m": 2.02}
+{"n": 453, "t_s": 16920, "type": "sensor_reading", "level_m": 2.04}
+{"n": 454, "t_s": 16980, "type": "sensor_reading", "level_m": 2.0}
+{"n": 455, "t_s": 17040, "type": "sensor_reading", "level_m": 2.02}
+{"n": 456, "t_s": 17100, "type": "sensor_reading", "level_m": 2.04}
+{"n": 457, "t_s": 17160, "type": "sensor_reading", "level_m": 2.0}
+{"n": 458, "t_s": 17220, "type": "sensor_reading", "level_m": 2.02}
+{"n": 459, "t_s": 17280, "type": "sensor_reading", "level_m": 2.04}
+{"n": 460, "t_s": 17340, "type": "sensor_reading", "level_m": 2.0}
+{"n": 461, "t_s": 17400, "type": "sensor_reading", "level_m": 2.02}
+{"n": 462, "t_s": 17400, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 463, "t_s": 17400, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 464, "t_s": 17400, "type": "packet_transmission", "outcome": "lost", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 465, "t_s": 17400, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 466, "t_s": 17400, "type": "ack_lost", "bytes": 5}
+{"n": 467, "t_s": 17460, "type": "sensor_reading", "level_m": 2.04}
+{"n": 468, "t_s": 17520, "type": "sensor_reading", "level_m": 2.0}
+{"n": 469, "t_s": 17580, "type": "sensor_reading", "level_m": 2.02}
+{"n": 470, "t_s": 17640, "type": "sensor_reading", "level_m": 2.04}
+{"n": 471, "t_s": 17700, "type": "sensor_reading", "level_m": 2.0}
+{"n": 472, "t_s": 17760, "type": "sensor_reading", "level_m": 2.02}
+{"n": 473, "t_s": 17820, "type": "sensor_reading", "level_m": 2.04}
+{"n": 474, "t_s": 17880, "type": "sensor_reading", "level_m": 2.0}
+{"n": 475, "t_s": 17940, "type": "sensor_reading", "level_m": 2.02}
+{"n": 476, "t_s": 18000, "type": "sensor_reading", "level_m": 2.04}
+{"n": 477, "t_s": 18000, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 478, "t_s": 18000, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 479, "t_s": 18000, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 480, "t_s": 18000, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 481, "t_s": 18000, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 482, "t_s": 18060, "type": "sensor_reading", "level_m": 2.0}
+{"n": 483, "t_s": 18120, "type": "sensor_reading", "level_m": 2.02}
+{"n": 484, "t_s": 18180, "type": "sensor_reading", "level_m": 2.04}
+{"n": 485, "t_s": 18240, "type": "sensor_reading", "level_m": 2.0}
+{"n": 486, "t_s": 18300, "type": "sensor_reading", "level_m": 2.02}
+{"n": 487, "t_s": 18360, "type": "sensor_reading", "level_m": 2.04}
+{"n": 488, "t_s": 18420, "type": "sensor_reading", "level_m": 2.0}
+{"n": 489, "t_s": 18480, "type": "sensor_reading", "level_m": 2.02}
+{"n": 490, "t_s": 18540, "type": "sensor_reading", "level_m": 2.04}
+{"n": 491, "t_s": 18600, "type": "sensor_reading", "level_m": 2.0}
+{"n": 492, "t_s": 18600, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 493, "t_s": 18600, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 494, "t_s": 18600, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 495, "t_s": 18600, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 496, "t_s": 18600, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 497, "t_s": 18660, "type": "sensor_reading", "level_m": 2.02}
+{"n": 498, "t_s": 18720, "type": "sensor_reading", "level_m": 2.04}
+{"n": 499, "t_s": 18780, "type": "sensor_reading", "level_m": 2.0}
+{"n": 500, "t_s": 18840, "type": "sensor_reading", "level_m": 2.02}
+{"n": 501, "t_s": 18900, "type": "sensor_reading", "level_m": 2.04}
+{"n": 502, "t_s": 18960, "type": "sensor_reading", "level_m": 2.0}
+{"n": 503, "t_s": 19020, "type": "sensor_reading", "level_m": 2.02}
+{"n": 504, "t_s": 19080, "type": "sensor_reading", "level_m": 2.04}
+{"n": 505, "t_s": 19140, "type": "sensor_reading", "level_m": 2.0}
+{"n": 506, "t_s": 19200, "type": "sensor_reading", "level_m": 2.02}
+{"n": 507, "t_s": 19200, "type": "queue_update", "frames": 2, "bytes": 34}
+{"n": 508, "t_s": 19200, "type": "scheduling_decision", "order": [{"packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}, {"packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}]}
+{"n": 509, "t_s": 19200, "type": "packet_transmission", "outcome": "delivered", "packet": "STATUS", "event": 0, "seq": 0, "bytes": 14}
+{"n": 510, "t_s": 19200, "type": "packet_transmission", "outcome": "delivered", "packet": "BACKGROUND", "event": 0, "seq": 1, "bytes": 20}
+{"n": 511, "t_s": 19200, "type": "ack_received", "seqs": [0, 1], "bytes": 5}

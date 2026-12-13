@@ -1,0 +1,171 @@
+{"n": 0, "t_s": 0, "type": "sensor_reading", "level_m": 2.0}
+{"n": 1, "t_s": 60, "type": "sensor_reading", "level_m": 2.02}
+{"n": 2, "t_s": 120, "type": "sensor_reading", "level_m": 2.04}
+{"n": 3, "t_s": 180, "type": "sensor_reading", "level_m": 2.0}
+{"n": 4, "t_s": 240, "type": "sensor_reading", "level_m": 2.02}
+{"n": 5, "t_s": 300, "type": "sensor_reading", "level_m": 2.04}
+{"n": 6, "t_s": 360, "type": "sensor_reading", "level_m": 2.0}
+{"n": 7, "t_s": 420, "type": "sensor_reading", "level_m": 2.02}
+{"n": 8, "t_s": 480, "type": "sensor_reading", "level_m": 2.04}
+{"n": 9, "t_s": 540, "type": "sensor_reading", "level_m": 2.0}
+{"n": 10, "t_s": 600, "type": "sensor_reading", "level_m": 2.02}
+{"n": 11, "t_s": 660, "type": "sensor_reading", "level_m": 2.04}
+{"n": 12, "t_s": 720, "type": "sensor_reading", "level_m": 2.0}
+{"n": 13, "t_s": 780, "type": "sensor_reading", "level_m": 2.02}
+{"n": 14, "t_s": 840, "type": "sensor_reading", "level_m": 2.04}
+{"n": 15, "t_s": 900, "type": "sensor_reading", "level_m": 2.0}
+{"n": 16, "t_s": 960, "type": "sensor_reading", "level_m": 2.02}
+{"n": 17, "t_s": 1020, "type": "sensor_reading", "level_m": 2.04}
+{"n": 18, "t_s": 1080, "type": "sensor_reading", "level_m": 2.0}
+{"n": 19, "t_s": 1140, "type": "sensor_reading", "level_m": 2.02}
+{"n": 20, "t_s": 1200, "type": "sensor_reading", "level_m": 2.04}
+{"n": 21, "t_s": 1260, "type": "sensor_reading", "level_m": 2.0}
+{"n": 22, "t_s": 1320, "type": "sensor_reading", "level_m": 2.02}
+{"n": 23, "t_s": 1380, "type": "sensor_reading", "level_m": 2.04}
+{"n": 24, "t_s": 1440, "type": "sensor_reading", "level_m": 2.0}
+{"n": 25, "t_s": 1500, "type": "sensor_reading", "level_m": 2.02}
+{"n": 26, "t_s": 1560, "type": "sensor_reading", "level_m": 2.04}
+{"n": 27, "t_s": 1620, "type": "sensor_reading", "level_m": 2.0}
+{"n": 28, "t_s": 1680, "type": "sensor_reading", "level_m": 2.02}
+{"n": 29, "t_s": 1740, "type": "sensor_reading", "level_m": 2.04}
+{"n": 30, "t_s": 1800, "type": "sensor_reading", "level_m": 2.115}
+{"n": 31, "t_s": 1860, "type": "sensor_reading", "level_m": 2.25}
+{"n": 32, "t_s": 1920, "type": "sensor_reading", "level_m": 2.495}
+{"n": 33, "t_s": 1980, "type": "sensor_reading", "level_m": 2.48}
+{"n": 34, "t_s": 2040, "type": "sensor_reading", "level_m": 2.575}
+{"n": 35, "t_s": 2100, "type": "sensor_reading", "level_m": 2.63}
+{"n": 36, "t_s": 2160, "type": "sensor_reading", "level_m": 2.805}
+{"n": 37, "t_s": 2220, "type": "sensor_reading", "level_m": 2.97}
+{"n": 38, "t_s": 2280, "type": "sensor_reading", "level_m": 3.035}
+{"n": 39, "t_s": 2280, "type": "event_detected", "event": 1, "stage": "EARLY_WATCH"}
+{"n": 40, "t_s": 2280, "type": "event_state", "event": 1, "status": "EARLY", "severity": 0.3}
+{"n": 41, "t_s": 2340, "type": "sensor_reading", "level_m": 3.17}
+{"n": 42, "t_s": 2400, "type": "sensor_reading", "level_m": 3.415}
+{"n": 43, "t_s": 2400, "type": "event_detected", "event": 1, "stage": "CONFIRMED"}
+{"n": 44, "t_s": 2400, "type": "event_state", "event": 1, "status": "CONFIRMED", "severity": 0.6}
+{"n": 45, "t_s": 2460, "type": "sensor_reading", "level_m": 3.4}
+{"n": 46, "t_s": 2460, "type": "event_state", "event": 1, "status": "ACTIVE", "severity": 0.6}
+{"n": 47, "t_s": 2520, "type": "sensor_reading", "level_m": 3.495}
+{"n": 48, "t_s": 2580, "type": "sensor_reading", "level_m": 3.55}
+{"n": 49, "t_s": 2640, "type": "sensor_reading", "level_m": 3.725}
+{"n": 50, "t_s": 2700, "type": "sensor_reading", "level_m": 3.89}
+{"n": 51, "t_s": 2760, "type": "sensor_reading", "level_m": 3.955}
+{"n": 52, "t_s": 2820, "type": "sensor_reading", "level_m": 4.09}
+{"n": 53, "t_s": 2880, "type": "sensor_reading", "level_m": 4.335}
+{"n": 54, "t_s": 2940, "type": "sensor_reading", "level_m": 4.32}
+{"n": 55, "t_s": 3000, "type": "sensor_reading", "level_m": 4.3}
+{"n": 56, "t_s": 3060, "type": "sensor_reading", "level_m": 4.32}
+{"n": 57, "t_s": 3120, "type": "sensor_reading", "level_m": 4.45}
+{"n": 58, "t_s": 3180, "type": "sensor_reading", "level_m": 4.32}
+{"n": 59, "t_s": 3240, "type": "sensor_reading", "level_m": 4.3}
+{"n": 60, "t_s": 3300, "type": "sensor_reading", "level_m": 4.24}
+{"n": 61, "t_s": 3360, "type": "sensor_reading", "level_m": 4.3}
+{"n": 62, "t_s": 3420, "type": "sensor_reading", "level_m": 4.35}
+{"n": 63, "t_s": 3480, "type": "sensor_reading", "level_m": 4.3}
+{"n": 64, "t_s": 3540, "type": "sensor_reading", "level_m": 4.32}
+{"n": 65, "t_s": 3600, "type": "sensor_reading", "level_m": 4.45}
+{"n": 66, "t_s": 3600, "type": "alert_created", "event": 1}
+{"n": 67, "t_s": 3600, "type": "queue_update", "frames": 7, "bytes": 227}
+{"n": 68, "t_s": 3600, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 36, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 16, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 24, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 5, "bytes": 44, "layer": 3}, {"packet": "BACKGROUND", "event": 0, "seq": 6, "bytes": 40}]}
+{"n": 69, "t_s": 3600, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 70, "t_s": 3600, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 36, "layer": 1}
+{"n": 71, "t_s": 3600, "type": "channel_interruption", "window": 0, "not_sent": 5}
+{"n": 72, "t_s": 3600, "type": "ack_received", "seqs": [0, 1], "bytes": 5}
+{"n": 73, "t_s": 3600, "type": "gateway_reconstruction", "event": 1, "stage": "COARSE", "points": [[1680, 2.02], [2100, 2.63], [2400, 3.41], [2880, 4.34], [3120, 4.45], [3600, 4.45]], "missing": ["refinements_pending"]}
+{"n": 74, "t_s": 3660, "type": "sensor_reading", "level_m": 4.32}
+{"n": 75, "t_s": 3720, "type": "sensor_reading", "level_m": 4.3}
+{"n": 76, "t_s": 3780, "type": "sensor_reading", "level_m": 4.24}
+{"n": 77, "t_s": 3840, "type": "sensor_reading", "level_m": 4.3}
+{"n": 78, "t_s": 3900, "type": "sensor_reading", "level_m": 4.185}
+{"n": 79, "t_s": 3960, "type": "sensor_reading", "level_m": 4.07}
+{"n": 80, "t_s": 4020, "type": "sensor_reading", "level_m": 3.955}
+{"n": 81, "t_s": 4080, "type": "sensor_reading", "level_m": 3.84}
+{"n": 82, "t_s": 4140, "type": "sensor_reading", "level_m": 3.725}
+{"n": 83, "t_s": 4200, "type": "sensor_reading", "level_m": 3.61}
+{"n": 84, "t_s": 4260, "type": "sensor_reading", "level_m": 3.495}
+{"n": 85, "t_s": 4320, "type": "sensor_reading", "level_m": 3.38}
+{"n": 86, "t_s": 4380, "type": "sensor_reading", "level_m": 3.265}
+{"n": 87, "t_s": 4440, "type": "sensor_reading", "level_m": 3.15}
+{"n": 88, "t_s": 4500, "type": "sensor_reading", "level_m": 3.035}
+{"n": 89, "t_s": 4560, "type": "sensor_reading", "level_m": 2.92}
+{"n": 90, "t_s": 4620, "type": "sensor_reading", "level_m": 2.805}
+{"n": 91, "t_s": 4680, "type": "sensor_reading", "level_m": 2.69}
+{"n": 92, "t_s": 4740, "type": "sensor_reading", "level_m": 2.575}
+{"n": 93, "t_s": 4800, "type": "sensor_reading", "level_m": 2.46}
+{"n": 94, "t_s": 4860, "type": "sensor_reading", "level_m": 2.345}
+{"n": 95, "t_s": 4920, "type": "sensor_reading", "level_m": 2.23}
+{"n": 96, "t_s": 4980, "type": "sensor_reading", "level_m": 2.115}
+{"n": 97, "t_s": 5040, "type": "sensor_reading", "level_m": 2.0}
+{"n": 98, "t_s": 5100, "type": "sensor_reading", "level_m": 2.0}
+{"n": 99, "t_s": 5160, "type": "sensor_reading", "level_m": 2.02}
+{"n": 100, "t_s": 5220, "type": "sensor_reading", "level_m": 2.04}
+{"n": 101, "t_s": 5280, "type": "sensor_reading", "level_m": 2.0}
+{"n": 102, "t_s": 5340, "type": "sensor_reading", "level_m": 2.02}
+{"n": 103, "t_s": 5400, "type": "sensor_reading", "level_m": 2.04}
+{"n": 104, "t_s": 5460, "type": "sensor_reading", "level_m": 2.0}
+{"n": 105, "t_s": 5520, "type": "sensor_reading", "level_m": 2.02}
+{"n": 106, "t_s": 5520, "type": "event_state", "event": 1, "status": "CLOSED", "severity": 1.0}
+{"n": 107, "t_s": 5580, "type": "sensor_reading", "level_m": 2.04}
+{"n": 108, "t_s": 5640, "type": "sensor_reading", "level_m": 2.0}
+{"n": 109, "t_s": 5700, "type": "sensor_reading", "level_m": 2.02}
+{"n": 110, "t_s": 5760, "type": "sensor_reading", "level_m": 2.04}
+{"n": 111, "t_s": 5820, "type": "sensor_reading", "level_m": 2.0}
+{"n": 112, "t_s": 5880, "type": "sensor_reading", "level_m": 2.02}
+{"n": 113, "t_s": 5940, "type": "sensor_reading", "level_m": 2.04}
+{"n": 114, "t_s": 6000, "type": "sensor_reading", "level_m": 2.0}
+{"n": 115, "t_s": 6060, "type": "sensor_reading", "level_m": 2.02}
+{"n": 116, "t_s": 6120, "type": "sensor_reading", "level_m": 2.04}
+{"n": 117, "t_s": 6180, "type": "sensor_reading", "level_m": 2.0}
+{"n": 118, "t_s": 6240, "type": "sensor_reading", "level_m": 2.02}
+{"n": 119, "t_s": 6300, "type": "sensor_reading", "level_m": 2.04}
+{"n": 120, "t_s": 6360, "type": "sensor_reading", "level_m": 2.0}
+{"n": 121, "t_s": 6420, "type": "sensor_reading", "level_m": 2.02}
+{"n": 122, "t_s": 6480, "type": "sensor_reading", "level_m": 2.04}
+{"n": 123, "t_s": 6540, "type": "sensor_reading", "level_m": 2.0}
+{"n": 124, "t_s": 6600, "type": "sensor_reading", "level_m": 2.02}
+{"n": 125, "t_s": 6660, "type": "sensor_reading", "level_m": 2.04}
+{"n": 126, "t_s": 6720, "type": "sensor_reading", "level_m": 2.0}
+{"n": 127, "t_s": 6780, "type": "sensor_reading", "level_m": 2.02}
+{"n": 128, "t_s": 6840, "type": "sensor_reading", "level_m": 2.04}
+{"n": 129, "t_s": 6900, "type": "sensor_reading", "level_m": 2.0}
+{"n": 130, "t_s": 6960, "type": "sensor_reading", "level_m": 2.02}
+{"n": 131, "t_s": 7020, "type": "sensor_reading", "level_m": 2.04}
+{"n": 132, "t_s": 7080, "type": "sensor_reading", "level_m": 2.0}
+{"n": 133, "t_s": 7140, "type": "sensor_reading", "level_m": 2.02}
+{"n": 134, "t_s": 7200, "type": "sensor_reading", "level_m": 2.04}
+{"n": 135, "t_s": 7260, "type": "sensor_reading", "level_m": 2.0}
+{"n": 136, "t_s": 7320, "type": "sensor_reading", "level_m": 2.02}
+{"n": 137, "t_s": 7380, "type": "sensor_reading", "level_m": 2.04}
+{"n": 138, "t_s": 7440, "type": "sensor_reading", "level_m": 2.0}
+{"n": 139, "t_s": 7500, "type": "sensor_reading", "level_m": 2.02}
+{"n": 140, "t_s": 7560, "type": "sensor_reading", "level_m": 2.04}
+{"n": 141, "t_s": 7620, "type": "sensor_reading", "level_m": 2.0}
+{"n": 142, "t_s": 7680, "type": "sensor_reading", "level_m": 2.02}
+{"n": 143, "t_s": 7740, "type": "sensor_reading", "level_m": 2.04}
+{"n": 144, "t_s": 7800, "type": "sensor_reading", "level_m": 2.0}
+{"n": 145, "t_s": 7860, "type": "sensor_reading", "level_m": 2.02}
+{"n": 146, "t_s": 7920, "type": "sensor_reading", "level_m": 2.04}
+{"n": 147, "t_s": 7980, "type": "sensor_reading", "level_m": 2.0}
+{"n": 148, "t_s": 8040, "type": "sensor_reading", "level_m": 2.02}
+{"n": 149, "t_s": 8100, "type": "sensor_reading", "level_m": 2.04}
+{"n": 150, "t_s": 8160, "type": "sensor_reading", "level_m": 2.0}
+{"n": 151, "t_s": 8220, "type": "sensor_reading", "level_m": 2.02}
+{"n": 152, "t_s": 8280, "type": "sensor_reading", "level_m": 2.04}
+{"n": 153, "t_s": 8340, "type": "sensor_reading", "level_m": 2.0}
+{"n": 154, "t_s": 8400, "type": "sensor_reading", "level_m": 2.02}
+{"n": 155, "t_s": 8460, "type": "sensor_reading", "level_m": 2.04}
+{"n": 156, "t_s": 8520, "type": "sensor_reading", "level_m": 2.0}
+{"n": 157, "t_s": 8580, "type": "sensor_reading", "level_m": 2.02}
+{"n": 158, "t_s": 8640, "type": "sensor_reading", "level_m": 2.04}
+{"n": 159, "t_s": 267840, "type": "alert_created", "event": 1}
+{"n": 160, "t_s": 267840, "type": "queue_update", "frames": 6, "bytes": 207}
+{"n": 161, "t_s": 267840, "type": "scheduling_decision", "order": [{"packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}, {"packet": "CURVE", "event": 1, "seq": 1, "bytes": 36, "layer": 1}, {"packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 2}, {"packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 4, "bytes": 44, "layer": 3}, {"packet": "CURVE", "event": 1, "seq": 5, "bytes": 16, "layer": 3}]}
+{"n": 162, "t_s": 267840, "type": "packet_transmission", "outcome": "delivered", "packet": "ALERT", "event": 1, "seq": 0, "bytes": 23}
+{"n": 163, "t_s": 267840, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 1, "bytes": 36, "layer": 1}
+{"n": 164, "t_s": 267840, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 2, "bytes": 44, "layer": 2}
+{"n": 165, "t_s": 267840, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 3, "bytes": 44, "layer": 3}
+{"n": 166, "t_s": 267840, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 4, "bytes": 44, "layer": 3}
+{"n": 167, "t_s": 267840, "type": "packet_transmission", "outcome": "delivered", "packet": "CURVE", "event": 1, "seq": 5, "bytes": 16, "layer": 3}
+{"n": 168, "t_s": 267840, "type": "ack_received", "seqs": [0, 1, 2, 3, 4, 5], "bytes": 5}
+{"n": 169, "t_s": 267840, "type": "gateway_reconstruction", "event": 1, "stage": "COMPLETE", "points": [[1680, 2.02], [1800, 2.12], [1860, 2.25], [1920, 2.49], [1980, 2.48], [2040, 2.58], [2100, 2.63], [2220, 2.97], [2280, 3.04], [2340, 3.17], [2400, 3.41], [2460, 3.4], [2520, 3.5], [2580, 3.55], [2700, 3.89], [2760, 3.95], [2820, 4.09], [2880, 4.34], [3060, 4.32], [3120, 4.45], [3180, 4.32], [3300, 4.24], [3420, 4.35], [3480, 4.3], [3540, 4.32], [3600, 4.45], [3660, 4.32], [3780, 4.24], [3840, 4.3], [4260, 3.5], [4740, 2.58], [5040, 2.0], [5220, 2.04], [5280, 2.0], [5400, 2.04], [5460, 2.0], [5520, 2.02]], "missing": []}
+{"n": 170, "t_s": 267840, "type": "refinement_complete", "event": 1, "bound_m": 0.03}

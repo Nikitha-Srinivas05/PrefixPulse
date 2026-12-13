@@ -31,7 +31,10 @@ class RetentionManager:
                 self.log.append((ev_id, "dropped_acked"))
         while self._over(node):
             open_ = [v for v in node.events.values() if node.retained.get(v[0].id, 0) < ALERT_ONLY]
-            if not open_:
+            if not open_:          # everything is alert-only: thin again to peak + latest
+                for ev, data in node.events.values():
+                    keep = {max(data, key=lambda r: r.level_m).t_s, data[-1].t_s}
+                    data[:] = [r for r in data if r.t_s in keep]
                 return
             ev, data = min(open_, key=lambda v: (v[0].severity, v[0].start_t_s))
             level = node.retained.get(ev.id, 0) + 1
