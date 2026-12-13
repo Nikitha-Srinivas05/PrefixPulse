@@ -4,6 +4,7 @@ Simulation of event-anchored, prefix-useful delivery for a sensor with short, un
 connection windows.
 
 - `docs/PHASE1.md`: what Phase 1 does, what it does not, and how to check it
+- `docs/PHASE3.md`: adaptive ordering, ACK and resume, measured results
 - `docs/BUILD_GUIDE.md` (and `.pdf`): architecture, decisions, algorithms, roadmap
 
 ## Setup
@@ -13,6 +14,7 @@ connection windows.
 
 ## Run
     python -m simulator.run_experiments        # table and plots in results/ (--seeds 20 is quick)
+    python -m simulator.rdo_check              # fine-layer ordering test
     python -m simulator.demo_phase1            # one seed: detector output and baselines
     python -m simulator.compare_persistence    # time-window vs consecutive rule, 200 seeds
 

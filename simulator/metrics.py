@@ -1,3 +1,9 @@
+import numpy as np
+
+from common import Reading
+from sensor.detector import EventDetector
+
+
 def detection_summary(records, truth, tol_s: int = 60):
     """Score early watches and confirmed events SEPARATELY.
     records: (watch_log, confirm_log) from the detector, each [(t_s, event_id)]. Delays are seconds after the true threshold
@@ -43,3 +49,53 @@ def peak_errors(points, truth, tol_s: int = 60):
         if held:
             out.append(abs(true.peak_m - max(held)))
     return out
+
+
+class ReceiverDetector:
+    """Baselines send readings, not alerts. So the SERVER applies the same detector to whatever
+    it holds, and notes when each watch / confirmation first became visible to it."""
+
+    def __init__(self, cfg):
+        self.cfg, self.known = cfg, 0
+        self.first = {"watch": {}, "confirmed": {}}     # detection time -> arrival time
+
+    def update(self, points: dict, now_s: int):
+        if len(points) == self.known:
+            return
+        self.known = len(points)
+        high = [t for t, v in points.items() if v >= self.cfg.recovery_level_m]
+        if not high:
+            return
+        near = set()
+        for t in high:
+            near.update(range(t // 3600 - 1, t // 3600 + 2))
+        det = EventDetector(self.cfg)
+        for t in sorted(t for t in points if t // 3600 in near):
+            det.update(Reading(t, points[t]))
+        for kind, log in (("watch", det.watch_log), ("confirmed", det.confirm_log)):
+            for when, _ in log:
+                self.first[kind].setdefault(when, now_s)
+
+
+def alert_times(first: dict, truth, tol_s: int = 60):
+    """first: {time the alert refers to: arrival}. Returns (delays per true event or None,
+    false alerts counted as clusters more than 300 s apart)."""
+    delays, matched = [], set()
+    for true in truth.events:
+        inside = [w for w in first if true.onset_s - tol_s <= w <= true.end_s + tol_s]
+        matched.update(inside)
+        delays.append(min(first[w] for w in inside) - true.crossing_s if inside else None)
+    rest = sorted(set(first) - matched)
+    return delays, sum(1 for i, w in enumerate(rest) if i == 0 or w - rest[i - 1] > 300)
+
+
+def event_rmse(points: dict, true, truth):
+    """RMSE (m) of the server's linear reconstruction over one true event; None if it holds
+    fewer than two points inside the event."""
+    times = sorted(t for t in points if true.onset_s - 600 <= t <= true.end_s + 600)
+    if sum(true.onset_s <= t <= true.end_s for t in times) < 2:
+        return None
+    step = truth.step_s
+    span = np.arange(true.onset_s // step, min(true.end_s // step + 1, len(truth.curve)))
+    estimate = np.interp(span * step, times, [points[t] for t in times])
+    return float(np.sqrt(np.mean((np.asarray(truth.curve)[span] - estimate) ** 2)))

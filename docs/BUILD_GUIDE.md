@@ -73,7 +73,7 @@ Overhead 8 B, frame at most 50 B. ALERT payload 15 B (23 B frame). CURVE payload
 
 ### 5.3 Scheduler
 - Order: alerts (severity, then recency), coarse L1, fine layers, background. No event: STATUS first.
-- Within fine: greedy by value / bytes, parent before child. value = severity x freshness x zone weight x (previous error bound - this error bound) x span in minutes.
+- Within fine: greedy by reduction in event reconstruction error per encoded byte, parent before child (details and results in PHASE3.md). Plain mean squared error by default.
 - No byte reserve. The sender queues up to its own queue limit; the channel decides how many fit.
 - Fairness: after N contacts without an ACKed background, hold one background slot at the tail of the queue. Background never moves ahead of fine.
 - Consequence: fairness gives an opportunity, not a guarantee. A long fine backlog can delay background. Report the age of the last delivered background.
@@ -81,7 +81,7 @@ Overhead 8 B, frame at most 50 B. ALERT payload 15 B (23 B frame). CURVE payload
 
 ### 5.4 ACK and resume
 - Sent items become SENT_UNACKED; an ACK sets ACKED; unacked items return next window.
-- Alerts resend until ACKed, up to 3 times, then drop in priority. Server dedupes by item key. Count resend and ACK bytes.
+- Alerts resend until ACKed; after 3 retries they go behind other alerts. Versions stay on the sensor; the server dedupes by content before processing. ACK at most 16 B.
 - After a reboot, treat everything as unacknowledged.
 
 ### 5.5 Retention ladder (above 90% full)
@@ -161,12 +161,12 @@ Another sensor: replace generator, thresholds, units. Another contact model: cha
 Claude writes and reviews code and tests, ChatGPT is a second opinion, Antigravity the backup. Ask one function at a time, have the other member test it, and make sure both can explain every part.
 
 ## 13. Context block for a new chat
-Hacker Town Track 1 PS2 The Short Window. Team Null Pointers. Original architecture: tiered buffer, event detector, item builder (progressive PLA), prefix scheduler, framer/resume; gateway decoder, reconstructor, alert engine, dashboard. Decisions: time-window persistence with EARLY WATCH and recovery level; strict order alert, coarse, fine, background; periodic fairness as a tail queue slot, no byte reserve; sender never knows capacity. Phases 1 and 2 done (ACK-resume included). Next: Phase 3.
+Hacker Town Track 1 PS2 The Short Window. Team Null Pointers. Original architecture: tiered buffer, event detector, item builder (progressive PLA), prefix scheduler, framer/resume; gateway decoder, reconstructor, alert engine, dashboard. Decisions: time-window persistence with EARLY WATCH and recovery level; strict order alert, coarse, fine, background; periodic fairness as a tail queue slot, no byte reserve; sender never knows capacity. Phases 1 to 3 done. Next: Phase 4.
 
 | Checkpoint | Done | Notes |
 |---|---|---|
 | CP1 | Yes | Tests pass |
 | CP2 | Yes | End to end, ACK-resume, results/summary.csv |
-| CP3 | | |
+| CP3 | Yes | Six strategies and plot; adaptive shows no end-to-end gain, see PHASE3.md |
 | CP4 | | |
 | CP5 | | |

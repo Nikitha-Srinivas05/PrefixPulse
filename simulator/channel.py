@@ -31,18 +31,26 @@ def generate_windows(seed: int, horizon_s: int, budget_bytes: int, cfg: Config =
         i += 1
 
 
+def transmit(frames, window: Window, cfg: Config = DEFAULT):
+    """(indexes sent whole, indexes that arrived, bytes of airtime used)."""
+    rng = random.Random(f"loss-{window.seed}-{window.index}")
+    sent, arrived, used = [], [], 0
+    for i, frame in enumerate(frames):
+        if used + len(frame) > window.capacity_bytes:
+            return sent, arrived, window.capacity_bytes      # cut off mid-packet
+        used += len(frame)
+        sent.append(i)
+        if rng.random() >= cfg.packet_loss:
+            arrived.append(i)
+    return sent, arrived, used
+
+
 def deliver(frames, window: Window, cfg: Config = DEFAULT):
     """Return (frames that arrived, bytes spent). A frame counts only if it fits entirely.
     Loss draws depend on window and position, so strategies face the same luck."""
-    rng = random.Random(f"loss-{window.seed}-{window.index}")
-    arrived, used = [], 0
-    for frame in frames:
-        if used + len(frame) > window.capacity_bytes:
-            return arrived, window.capacity_bytes      # cut off mid-packet
-        used += len(frame)
-        if rng.random() >= cfg.packet_loss:
-            arrived.append(frame)
-    return arrived, used
+    frames = list(frames)
+    _, arrived, used = transmit(frames, window, cfg)
+    return [frames[i] for i in arrived], used
 
 
 def ack_survives(window: Window, cfg: Config = DEFAULT) -> bool:

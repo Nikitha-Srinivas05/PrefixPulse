@@ -38,7 +38,7 @@ class Strategy:
                 seq = len(frames)
                 frame = protocol.encode(Packet(PacketType.CURVE, self.device_id, self.contact,
                                                seq, 0, 0, protocol.encode_curve(chunk)))
-                if used + len(frame) > budget_bytes or seq > 255:
+                if used + len(frame) > budget_bytes or seq >= protocol.MAX_ACK_SEQS:
                     return frames
                 used += len(frame)
                 frames.append(frame)

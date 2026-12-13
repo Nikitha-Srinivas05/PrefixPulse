@@ -1,75 +1,181 @@
 """One command for the table and plots:
     python -m simulator.run_experiments            # 200 seeds
     python -m simulator.run_experiments --seeds 20 # quick check
-Writes results/summary.csv, results/compare.png and results/storm.png."""
+Writes results/summary.csv, compare.png, time_to_alert.png and storm.png."""
 import argparse
 import csv
 import os
 from statistics import median
 
 from config import DEFAULT
-from sensor.node import OurStrategy
+from sensor.node import AdaptiveStrategy, OurStrategy
 from server.server import Server
 from simulator.baselines import BASELINES
-from simulator.channel import ack_survives, deliver, generate_windows
+from simulator.accounting import Account
+from simulator.channel import ack_survives, generate_windows, transmit
 from simulator.generator import HORIZON_S, generate_scenario
-from simulator.metrics import peak_errors, warning_metrics
+from simulator.metrics import (ReceiverDetector, alert_times, event_rmse, peak_errors,
+                              warning_metrics)
+import protocol
 
-STRATEGIES = BASELINES + [OurStrategy]
+STRATEGIES = BASELINES + [OurStrategy, AdaptiveStrategy]
 
 
-def run(cls, readings, windows, cfg=DEFAULT):
-    node, server, sent, ack_bytes, i = cls(cfg), Server(cfg), 0, 0, 0
+def simulate(cls, readings, windows, cfg=DEFAULT, on_contact=None):
+    """One strategy over one scenario. The node is never told the window capacity."""
+    node, server, account, i = cls(cfg), Server(cfg), Account(), 0
     for w in windows:
         while i < len(readings) and readings[i].t_s <= w.start_s:
             node.on_reading(readings[i])
             i += 1
-        arrived, used = deliver(node.plan_contact(cfg.plan_limit_bytes, w.start_s), w, cfg)
-        sent += used
-        ack = None
-        for frame in arrived:
-            ack = server.receive(frame, w.start_s) or ack
+        frames = node.plan_contact(cfg.plan_limit_bytes, w.start_s)
+        sent, arrived, used = transmit(frames, w, cfg)
+        ack, acked = None, []
+        for n in arrived:
+            ack = server.receive(frames[n], w.start_s) or ack
         if ack:
-            ack_bytes += len(ack)
+            account.ack_bytes += len(ack)
             if ack_survives(w, cfg):
                 node.on_ack(ack)
-    return server, sent + ack_bytes
+                acked = protocol.decode_ack(ack)[2]
+        account.contact(frames, sent, arrived, used, set(acked), w.start_s)
+        if on_contact:
+            on_contact(node, server, w.start_s)
+    return node, server, account
+
+
+def run(cls, readings, windows, cfg=DEFAULT):
+    """(server, uplink airtime + ACK bytes)."""
+    _, server, account = simulate(cls, readings, windows, cfg)
+    return server, account.total_bytes
+
+
+def one_run(cls, readings, truth, windows, cfg):
+    ours = issubclass(cls, OurStrategy)
+    derived = None if ours else ReceiverDetector(cfg)
+    first_rmse, background_age = {}, []
+
+    def on_contact(node, server, now_s):
+        if derived:
+            derived.update(server.points, now_s)
+        for k, true in enumerate(truth.events):
+            if k not in first_rmse and now_s >= true.onset_s:
+                value = event_rmse(server.points, true, truth)
+                if value is not None:
+                    first_rmse[k] = value
+        if ours and node.resume.background_t_s >= 0:
+            background_age.append(now_s - node.resume.background_t_s)
+
+    node, server, account = simulate(cls, readings, windows, cfg, on_contact)
+    if ours:       # alerts carry the sensor's own watch / confirmed state
+        first = {"watch": {}, "confirmed": {}}
+        for e in server.evidence:
+            kinds = {"watch": ("watch",), "confirmed": ("watch", "confirmed")}.get(e.kind, ())
+            for kind in kinds:
+                first[kind][e.when_s] = min(e.arrived_s, first[kind].get(e.when_s, e.arrived_s))
+    else:
+        first = derived.first
+    return node, server, account, first, first_rmse, background_age
 
 
 def evaluate(budget, seeds, cfg=DEFAULT):
-    totals = {c.name: {"delays": [], "delivered": 0, "quick": 0, "events": 0, "false": 0,
-                       "peak": [], "bytes": 0, "confirmed": 0, "false_conf": 0} for c in STRATEGIES}
+    def empty():
+        return {"delays": [], "delivered": 0, "quick": 0, "events": 0, "false": 0, "peak": [],
+                "critical": 0, "critical_got": 0, "watch": [], "watch_false": 0, "confirmed": [],
+                "confirmed_false": 0, "rmse_first": [], "rmse_final": [], "bg_age": [],
+                "fallbacks": 0, **{k: 0 for k in Account.KEYS + ("total_bytes",)}}
+
+    totals = {c.name: empty() for c in STRATEGIES}
     for seed in range(seeds):
         readings, truth = generate_scenario(seed, cfg)
         windows = list(generate_windows(seed, HORIZON_S, budget, cfg))
         for cls in STRATEGIES:
-            server, used = run(cls, readings, windows, cfg)
+            node, server, account, first, first_rmse, ages = one_run(
+                cls, readings, truth, windows, cfg)
             t = totals[cls.name]
             m = warning_metrics(server.evidence, truth)
             t["delays"] += m["delays"]
             for key in ("delivered", "quick", "events", "false"):
                 t[key] += m[key]
-            c = warning_metrics([e for e in server.evidence if e.kind == "confirmed"], truth)
-            t["confirmed"] += c["delivered"]
-            t["false_conf"] += c["false"]
+            for true in truth.events:
+                if true.peak_m >= cfg.l_crit:
+                    t["critical"] += 1
+                    t["critical_got"] += bool(warning_metrics(
+                        server.evidence, type(truth)(truth.step_s, truth.curve, [true]))["delivered"])
+            for kind in ("watch", "confirmed"):
+                delays, false = alert_times(first[kind], truth)
+                t[kind] += delays
+                t[kind + "_false"] += false
+            for k, true in enumerate(truth.events):
+                final = event_rmse(server.points, true, truth)
+                if final is not None:
+                    t["rmse_final"].append(final)
+                if k in first_rmse:
+                    t["rmse_first"].append(first_rmse[k])
             t["peak"] += peak_errors(server.points, truth)
-            t["bytes"] += used
+            t["bg_age"] += ages
+            t["fallbacks"] += getattr(node, "rdo_fallbacks", 0)
+            for key in Account.KEYS + ("total_bytes",):
+                t[key] += getattr(account, key)
+
     rows = []
     for name, t in totals.items():
         d = sorted(t["delays"])
         q = lambda f: round(d[int(f * (len(d) - 1))] / 60, 1) if d else None
-        rows.append({
+        mid = lambda values, scale=1, digits=3: (round(median(values) / scale, digits)
+                                                 if values else None)
+        row = {
             "budget_B": budget, "strategy": name,
             "median_delay_min": q(0.5), "p25_min": q(0.25), "p75_min": q(0.75),
             "events_warned_%": round(100 * t["delivered"] / t["events"], 1),
             "warned_within_2h_%": round(100 * t["quick"] / t["events"], 1),
-            "confirmed_%": round(100 * t["confirmed"] / t["events"], 1) if name.startswith("ours") else "",
+            "critical_warned_%": round(100 * t["critical_got"] / max(1, t["critical"]), 1),
+            "missed_%": round(100 - 100 * t["delivered"] / t["events"], 1),
             "false_per_run": round(t["false"] / seeds, 2),
-            "false_confirmed_per_run": round(t["false_conf"] / seeds, 2) if name.startswith("ours") else "",
-            "median_peak_err_m": round(median(t["peak"]), 3) if t["peak"] else None,
-            "bytes_per_run": round(t["bytes"] / seeds),
+        }
+        for kind in ("watch", "confirmed"):
+            got = [x for x in t[kind] if x is not None]
+            row[f"{kind}_reached_%"] = round(100 * len(got) / len(t[kind]), 1)
+            row[f"{kind}_median_min"] = mid(got, 60, 1)
+            row[f"{kind}_false_per_run"] = round(t[kind + "_false"] / seeds, 2)
+        row.update({
+            "median_peak_err_m": mid(t["peak"]),
+            "rmse_first_m": mid(t["rmse_first"]), "rmse_final_m": mid(t["rmse_final"]),
+            "rmse_events_covered_%": round(100 * len(t["rmse_final"]) / t["events"], 1),
+            "bg_age_median_min": mid(t["bg_age"], 60, 1),
+            "rdo_fallbacks": t["fallbacks"],
+            "bytes_per_run": round(t["total_bytes"] / seeds),
         })
+        for key in Account.KEYS:
+            row[key + "_per_run"] = round(t[key] / seeds, 1)
+        rows.append(row)
     return rows
+
+
+def plot_time_to_alert(rows):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7), sharex=True)
+    for col, (kind, title) in enumerate((("watch", "EARLY WATCH"), ("confirmed", "CONFIRMED"))):
+        for cls in STRATEGIES:
+            mine = [r for r in rows if r["strategy"] == cls.name]
+            style = dict(marker="o", ms=4, ls="-" if issubclass(cls, OurStrategy) else "--")
+            if cls is AdaptiveStrategy:
+                style.update(marker="x", ms=7, ls=":")
+            x = [r["budget_B"] for r in mine]
+            axes[0][col].plot(x, [r[f"{kind}_median_min"] for r in mine], label=cls.name, **style)
+            axes[1][col].plot(x, [r[f"{kind}_reached_%"] for r in mine], **style)
+        axes[0][col].set_title(f"Time to {title} (median min, events reached only)")
+        axes[1][col].set_title(f"{title}: true events reached (%)")
+        axes[1][col].set_xlabel("mean window capacity (bytes)")
+    axes[0][0].set_yscale("log")
+    axes[0][1].set_yscale("log")
+    axes[0][0].legend(fontsize=8)
+    fig.suptitle("Simulated. Solid: alerts from our sensor. Dashed: server-side detector on "
+                 "baseline readings.", fontsize=10)
+    fig.tight_layout()
+    fig.savefig("results/time_to_alert.png", dpi=130)
 
 
 def plot(rows, cfg=DEFAULT):
@@ -123,14 +229,22 @@ def main():
     for budget in DEFAULT.budgets:
         rows += evaluate(budget, args.seeds)
         print(f"budget {budget} B done", flush=True)
+    write_outputs(rows)
+
+
+def write_outputs(rows):
     with open("results/summary.csv", "w", newline="") as f:
         out = csv.DictWriter(f, fieldnames=list(rows[0]))
         out.writeheader()
         out.writerows(rows)
+    show = ("budget_B", "strategy", "watch_median_min", "watch_reached_%",
+            "confirmed_median_min", "confirmed_reached_%", "rmse_first_m", "bytes_per_run")
+    print("  ".join(show))
     for r in rows:
-        print("  ".join(f"{v}" for v in r.values()))
+        print("  ".join(str(r[k]) for k in show))
     plot(rows)
-    print("saved results/summary.csv, compare.png, storm.png")
+    plot_time_to_alert(rows)
+    print("saved results/summary.csv, compare.png, time_to_alert.png, storm.png")
 
 
 if __name__ == "__main__":

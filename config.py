@@ -49,6 +49,9 @@ class Config:
     freshness_floor: float = 0.5       # floor for protected events
     zone_weight: float = 2.0
 
+    # --- adaptive scheduler (rate-distortion ordering of L2/L3 only) ---
+    rdo_threshold_weight: float = 1.0  # weight of samples near l_warn/l_crit; 1.0 = plain MSE
+
     # --- retention ---
     buffer_capacity: int = 1440        # raw readings: fixed memory (24 h at 60 s)
     bin_min_s: int = 300               # shortest min/max/last bin

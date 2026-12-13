@@ -147,8 +147,14 @@ def decode_status(payload: bytes):
     return cm / 100, age
 
 
+MAX_ACK_BYTES = 16
+MAX_ACK_SEQS = (MAX_ACK_BYTES - 2) * 8      # 112: a sender must not queue more frames than this
+
+
 def encode_ack(device_id: int, contact_id: int, seqs) -> bytes:
     """[device][contact][bitmap of received sequence numbers]."""
+    if max(seqs, default=0) >= MAX_ACK_SEQS:
+        raise ValueError("sequence number does not fit in a 16 B ACK")
     bits = bytearray(max(seqs, default=-1) // 8 + 1)
     for s in seqs:
         bits[s // 8] |= 1 << (s % 8)
