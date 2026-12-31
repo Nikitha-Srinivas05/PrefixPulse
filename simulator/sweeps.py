@@ -1,7 +1,7 @@
 """One-factor-at-a-time sweeps around a 100 B base, one sensor and one gateway.
     python -m simulator.sweeps [--seeds 200] [--max-seconds 280]   # rerun until it says 'complete'
     python -m simulator.sweeps --report
-Raw per-seed values: results/phase4/sweep_raw.csv. The unit of analysis is the seed."""
+Raw per-seed values: results/retention/sweep_raw.csv. The unit of analysis is the seed."""
 import argparse
 import csv
 import dataclasses
@@ -20,7 +20,7 @@ from simulator.metrics import event_rmse, warning_metrics
 from simulator.retention_metrics import RetentionRecorder
 from simulator.run_experiments import simulate
 
-OUT = "results/phase4"
+OUT = "results/retention"
 BASE_BUDGET = 100
 STRATEGIES = (FifoStrategy, OurStrategy, AdaptiveStrategy)   # adaptive == plain-MSE RDO
 

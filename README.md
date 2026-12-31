@@ -1,60 +1,60 @@
 # PS2 Short Window (Team Null Pointers)
 
-Simulation of event-anchored, prefix-useful delivery for a sensor with short, unpredictable
-connection windows.
-
-- `docs/PHASE1.md`: what Phase 1 does, what it does not, and how to check it
-- `docs/PHASE3.md`: adaptive ordering, ACK and resume, measured results
-- `docs/PHASE4.md`: gateway stages, safe degradation, metrics, prefix matrix, sweeps, limits
-- `docs/PHASE6.md`: end-to-end validation, baselines, 200-seed statistics, fixes, limits
-- `docs/BUILD_GUIDE.md` (and `.pdf`): architecture, decisions, algorithms, roadmap
+A simulation of a sensor with short, unpredictable connection windows. It sends the most
+important data first, so whatever gets through is useful.
 
 ## Setup
-    python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    python -m pytest -q                                   # must pass before any commit
+Run these from the project root.
 
-## Demo
-    python -m demo.build      # writes demo/demo.html; open it in a browser
-Script and Q&A: `docs/DEMO.md`.
+    python -m venv .venv
+    source .venv/bin/activate        # Windows: .venv\Scripts\activate
+    pip install -r requirements.txt -r dashboard/requirements.txt
 
-## Run
-    python -m simulator.run_experiments        # table and plots in results/ (--seeds 20 is quick)
-    python -m simulator.rdo_check              # fine-layer ordering test
-    python -m simulator.prefix_test            # cut-off matrix and all-cut-points test
-    python -m simulator.sweeps                 # 200-seed sensitivity runs (then --report)
-    python -m simulator.challenger             # experimental crossing-time ranking
-    python -m simulator.demo_phase1            # one seed: detector output and baselines
-    python -m simulator.compare_persistence    # time-window vs consecutive rule, 200 seeds
+## Live dashboard
+    python -m uvicorn dashboard.app:app
 
-## Final validation (Phase 6)
-    python -m phase6.scenarios
-    python -m phase6.evaluate     # then: python -m phase6.report
-    python -m phase6.trace
+Open http://127.0.0.1:8000. Press Start, pick a sensor, replay its last frame,
+then run the policy comparison.
+
+## Tests
+    python -m pytest -q
+
+## Experiments
+Results are written to `results/`, which is not committed.
+
+    python -m simulator.run_experiments
+    python -m simulator.rdo_check
+    python -m simulator.prefix_test
+    python -m simulator.sweeps             # then again with --report
+    python -m simulator.challenger
+    python -m simulator.compare_security
+    python -m simulator.multi
+    python -m evaluation.scenarios
+    python -m evaluation.evaluate          # rerun until complete
+    python -m evaluation.report
+    python -m evaluation.trace
+
+## GitHub Pages
+Pushing to `main` publishes the full dashboard, with the simulator running in the visitor's
+browser (set Pages source to "GitHub Actions"). The site also has `animation.html`
+(single sensor) and `security.html` (report). The first load downloads Python, so it takes a while.
+
+To build it locally (needs Node.js):
+
+    python -m viz.build_site
+    cd dashboard/web && npm ci && npm run build -- --mode pages && cd ../..
+    python -m http.server -d site
+
+If you change the frontend, also run `npm run build` in `dashboard/web` and commit `dist/`.
 
 ## Layout
-    config.py  common.py  protocol.py       shared contract
-    sensor/    detector builder scheduler resume node retention
-    server/    server
-    simulator/ generator channel baselines metrics compare_persistence run_experiments
-    phase6/    metrics evaluate report scenarios trace
-    tests/
+    config.py common.py protocol.py   shared code
+    sensor/ server/ security/         the system
+    simulator/ evaluation/            experiments
+    dashboard/                        web app (server and browser versions)
+    viz/                              animation and static site
+    tests/ validation/                checks
 
-## Rules
-- Priority: alert, coarse, fine, background. Fairness never moves background ahead of fine.
-- The sender never knows window capacity.
-- All times are seconds (`_s`). Slope is metres per minute.
-- Every number in `config.py` is a placeholder to tune, not a measurement.
-- Results hold under simulated conditions, not on real LoRaWAN hardware.
-
-## Animation (Phase 7)
-    python -m viz.record            # build viz/demo.html (offline; open in a browser)
-    python -m viz.record --serve    # http://localhost:8000, adds window/loss/peak controls that rerun the simulator
-The recorder only observes `simulate()`. Each recording asserts that its gateway points and byte total match the run.
-Runs use a fixed synthetic flood with seeded loss; random seeds are not selectable in the UI. Screenshots are not included.
-
-The dashboard UI is built on the Tabler template and Chart.js (both MIT, in `viz/vendor/`).
-
-## Deploy (static, no server)
-    python -m viz.build_site    # writes site/ for GitHub Pages or Cloudflare Pages
-Pushing to `main` on GitHub deploys it through `.github/workflows/pages.yml` (set Pages source to "GitHub Actions").
+## Limits
+All results are simulated, with untuned parameters. Nothing has been tested on real
+LoRaWAN hardware.

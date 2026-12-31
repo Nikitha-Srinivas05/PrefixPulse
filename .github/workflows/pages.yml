@@ -23,9 +23,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r dashboard/requirements.txt
       - run: python -m pytest -q
       - run: python -m viz.build_site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build -- --mode pages
+        working-directory: dashboard/web
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

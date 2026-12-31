@@ -1,4 +1,4 @@
-"""Shared data model. Frozen in Phase 0: do not change without telling your teammate."""
+"""Shared data model. Frozen early: do not change without telling your teammate."""
 from dataclasses import dataclass, field
 from enum import Enum, IntEnum
 from typing import Optional, Tuple

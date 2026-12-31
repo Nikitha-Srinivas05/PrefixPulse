@@ -15,7 +15,7 @@ from simulator.channel import Window, transmit
 from simulator.generator import generate_scenario
 from simulator.retention_metrics import curve_rmse
 
-OUT = "results/phase4"
+OUT = "results/retention"
 CFG = dataclasses.replace(DEFAULT, packet_loss=0.0, ack_loss=0.0)   # isolate the cut-off
 
 
