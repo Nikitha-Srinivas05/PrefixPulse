@@ -19,7 +19,7 @@ OVERHEAD = DEFAULT.overhead_bytes
 
 # CURVE and ALERT layer byte on the wire: [final:1][layer:3][chunk:4]. FINAL marks the last pending frame of an
 # event's whole representation (on an ALERT: no curve point is pending at all). It uses a previously unused bit, so frame sizes are unchanged.
-# decode() strips it into Packet.final, so Packet.layer keeps its Phase 3 meaning.
+# decode() strips it into Packet.final, so Packet.layer keeps its original meaning.
 FINAL_BIT = 0x80
 DEGRADED_FMT = "!B"          # DEGRADATION payload: level kept (1 = up to L2, 2 = L1, 3 = alert only)
 

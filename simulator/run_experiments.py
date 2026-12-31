@@ -1,7 +1,7 @@
 """One command for the table and plots:
     python -m simulator.run_experiments            # 200 seeds
     python -m simulator.run_experiments --seeds 20 # quick check
-Writes summary.csv and three plots to results/phase3_final/."""
+Writes summary.csv and three plots to results/experiments/."""
 import argparse
 import csv
 import dataclasses
@@ -250,7 +250,7 @@ def main():
     write_outputs(rows)
 
 
-OUT = "results/phase3_final"      # results/*.csv and *.png hold the earlier baseline
+OUT = "results/experiments"      # results/*.csv and *.png hold the earlier baseline
 
 
 def write_outputs(rows):

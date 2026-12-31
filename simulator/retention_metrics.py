@@ -1,6 +1,6 @@
-"""Phase 4 retention metrics. Every share is over SENSOR events (watches and confirmed events the
+"""Retention metrics. Every share is over SENSOR events (watches and confirmed events the
 sensor stored), not over true events; missed detections are measured by metrics.warning_metrics.
-Definitions: docs/PHASE4.md. Nothing here is combined into a single score."""
+Definitions: docs/RETENTION.md. Nothing here is combined into a single score."""
 import numpy as np
 
 from sensor.builder import build_layers

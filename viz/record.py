@@ -15,7 +15,7 @@ from server.server import Server
 from simulator.accounting import units
 from simulator.retention_metrics import curve_rmse
 from simulator.run_experiments import simulate
-from phase6.scenarios import CLEAN, calm, flood, levels, windows
+from evaluation.scenarios import CLEAN, calm, flood, levels, windows
 
 # name: (title, capacities per contact in frames ("3+" = 3 frames then cut mid-packet) or bytes, gap s, cfg)
 SCENARIOS = {

@@ -44,6 +44,7 @@ class Config:
     max_frame_bytes: int = 50
     header_bytes: int = 6
     crc_bytes: int = 2
+    secure_max_frame_bytes: int = 64   # sealed frame (security/); our own assumption
 
     # --- scheduler ---
     retry_cap: int = 3
@@ -54,7 +55,7 @@ class Config:
     # --- adaptive scheduler (rate-distortion ordering of L2/L3 only) ---
     rdo_threshold_weight: float = 1.0  # weight of samples near l_warn/l_crit; 1.0 = plain MSE
 
-    # --- integration (Phase 6) ---
+    # --- integration ---
     status_yields: bool = False       # True: a STATUS heartbeat waits behind pending L1/fine curves (ablation)
     pre_event_s: int = 600            # history kept from before a watch opened
 

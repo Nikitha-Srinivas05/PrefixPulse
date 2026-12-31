@@ -3,3 +3,4 @@ matplotlib
 pytest
 # optional, only if time allows for the live demo:
 # streamlit
+cryptography>=42

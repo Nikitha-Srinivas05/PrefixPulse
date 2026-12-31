@@ -69,7 +69,7 @@ def generate_scenario(seed: int, cfg: Config = DEFAULT, horizon_s: int = HORIZON
             parts = [(0, half, half, rng.uniform(3.2, 3.8))]
         else:
             parts = [(0, 600, 900, rng.uniform(3.4, 3.8)), (1200, 600, 3600, rng.uniform(3.8, 4.4))]
-        # sweep knobs, applied after the random draws so scale 1.0 reproduces Phase 3 exactly
+        # sweep knobs, applied after the random draws so scale 1.0 reproduces the unscaled runs exactly
         if duration_scale != 1.0 or height_scale != 1.0:
             s = lambda v: int(round(v * duration_scale / step)) * step
             parts = [(s(off), s(rise), s(fall), 2.0 + (peak - 2.0) * height_scale)

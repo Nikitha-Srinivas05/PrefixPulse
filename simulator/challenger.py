@@ -17,7 +17,7 @@ from simulator.generator import HORIZON_S, generate_scenario
 from simulator.rdo_check import fine_specs
 from simulator.run_experiments import simulate
 
-OUT = "results/phase4"
+OUT = "results/retention"
 
 
 def crossing(points: dict, level: float):
